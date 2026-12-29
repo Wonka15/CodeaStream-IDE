@@ -36,6 +36,9 @@ const CodeStream = (() => {
     };
   }
 
+  // The Mac and Windows app has no prompt() of its own. It brings a small window for it.
+  if (window.desktop) window.prompt = (question = '', answer = '') => window.desktop.ask(question, answer);
+
   window.addEventListener('error', (event) => {
     if (!event.message) return;
     const words = event.message.replace(/Failed to execute '\w+' on '\w+': /, '');

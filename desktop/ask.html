@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>A question</title>
+<style>
+  body { margin: 0; padding: 20px; background: #fbfdfc; color: #15302b; font: 16px/1.4 "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+  label { display: block; max-height: 66px; margin-bottom: 10px; overflow: auto; font-weight: 600; white-space: pre-wrap; overflow-wrap: anywhere; }
+  input { box-sizing: border-box; width: 100%; padding: 8px 10px; border: 1px solid #b9cbc4; border-radius: 8px; font: inherit; }
+  div { display: flex; gap: 8px; margin-top: 14px; }
+  button { padding: 7px 16px; border: 1px solid #b9cbc4; border-radius: 8px; background: transparent; color: inherit; font: inherit; }
+  button.main { border-color: #ff7a55; background: #ff7a55; color: #2b0f06; font-weight: 700; }
+  #quiet { margin-left: auto; }
+  :focus-visible { outline: 3px solid #ff7a55; outline-offset: 2px; }
+</style>
+</head>
+<body>
+  <form>
+    <label for="answer"></label>
+    <input id="answer" autocomplete="off" autofocus>
+    <div><button class="main">OK</button> <button type="button" id="cancel">Cancel</button> <button type="button" id="quiet">Stop asking</button></div>
+  </form>
+</body>
+</html>

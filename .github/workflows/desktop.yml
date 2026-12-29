@@ -1,0 +1,125 @@
+# 🟢 HOW IT WORKS: GitHub's own computers do all of this for free.
+#    1. "devices" tries the editor in the engines of Safari, Chrome and Firefox, with the sizes of an iPad, a Pixel 4 XL and more.
+#    2. "build" makes the Mac app and the Windows app.
+#    3. "try" starts each finished app on a real Mac with an Apple chip, a real Mac with an Intel chip, and on Windows.
+#    4. "release" puts the apps on the Releases page. It only happens when everything before it worked.
+# 🟣 BEGINNER TIP: did you change the editor, and do you want it in the apps too? Open Actions, choose "Desktop apps", press "Run workflow".
+# 🔴 DEBUG: a red cross? Open the run, open the red step, and read the line that starts with BAD. Pictures are at the bottom of the run.
+name: Desktop apps
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['desktop/**', 'tests/**', '.github/workflows/desktop.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop
+
+env:
+  PLAYWRIGHT: playwright@1.66.1
+
+jobs:
+  devices:
+    runs-on: ${{ matrix.computer }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { computer: macos-latest, engine: webkit }
+          - { computer: ubuntu-latest, engine: chromium }
+          - { computer: ubuntu-latest, engine: firefox }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - run: npm install --no-save $PLAYWRIGHT
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: node tests/devices.cjs ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: "pictures-${{ matrix.engine }}", path: tests/pictures, retention-days: 7 }
+
+  build:
+    runs-on: ${{ matrix.computer }}
+    strategy:
+      matrix:
+        include:
+          - { computer: macos-latest, what: mac }
+          - { computer: windows-latest, what: windows }
+    defaults:
+      run: { shell: bash, working-directory: desktop }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - run: npm version --no-git-tag-version --allow-same-version 1.0.${{ github.run_number }}
+      - run: npm install
+      - run: npm run ${{ matrix.what }}
+        env: { CSC_IDENTITY_AUTO_DISCOVERY: 'false' }
+      - run: ls -l dist
+      - uses: actions/upload-artifact@v7
+        with: { name: "app-${{ matrix.what }}", path: "desktop/dist/CodeStream-*.*", if-no-files-found: error, retention-days: 7 }
+
+  try:
+    needs: build
+    runs-on: ${{ matrix.computer }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { computer: macos-latest, what: mac, chip: arm64 }
+          - { computer: macos-15-intel, what: mac, chip: x86_64 }
+          - { computer: windows-latest, what: windows, chip: x64 }
+    defaults:
+      run: { shell: bash }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - run: npm install --no-save $PLAYWRIGHT
+      - uses: actions/download-artifact@v8
+        with: { name: "app-${{ matrix.what }}", path: app }
+      - name: Install and try it on a Mac
+        if: matrix.what == 'mac'
+        run: |
+          test "$(uname -m)" = "${{ matrix.chip }}"
+          hdiutil attach app/CodeStream-Mac.dmg -mountpoint /tmp/disk -nobrowse
+          cp -R "/tmp/disk/CodeStream IDE.app" /Applications/
+          codesign --verify --deep --strict --verbose=1 "/Applications/CodeStream IDE.app"
+          lipo -archs "/Applications/CodeStream IDE.app/Contents/MacOS/CodeStream IDE" | grep x86_64 | grep arm64
+          node tests/desktop.cjs "/Applications/CodeStream IDE.app/Contents/MacOS/CodeStream IDE"
+      - name: Install and try it on Windows
+        if: matrix.what == 'windows'
+        run: |
+          powershell -Command "Start-Process -Wait app/CodeStream-Windows-Setup.exe -ArgumentList '/S'"
+          where="$(cygpath "$LOCALAPPDATA")/Programs"
+          program="$(find "$where" -maxdepth 2 -name 'CodeStream IDE.exe' | head -1)"
+          echo "Installed: $program"
+          node tests/desktop.cjs "$(cygpath -w "$program")"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: "pictures-app-${{ matrix.computer }}", path: tests/pictures, retention-days: 7 }
+
+  release:
+    needs: [devices, try]
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v8
+        with: { pattern: 'app-*', path: app, merge-multiple: true }
+      - name: Put the apps on the Releases page
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          cat > words.md <<'END'
+          **Mac** (Intel and Apple silicon, macOS 13 or newer): `CodeStream-Mac.dmg`
+          **Windows** (10 or 11): `CodeStream-Windows-Setup.exe`, or `CodeStream-Windows-Portable.exe`, which runs without installing.
+
+          The apps are not signed with a paid certificate, so the first start shows a warning. The README explains what to press.
+          END
+          (cd app && sha256sum CodeStream-*) | tee app/checksums.txt
+          gh release create "v1.0.${{ github.run_number }}" app/CodeStream-*.dmg app/CodeStream-*.exe app/checksums.txt \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "CodeStream IDE 1.0.${{ github.run_number }}" --notes-file words.md --latest

@@ -26,3 +26,6 @@ The owner is new to programming, is learning with this editor, and often works o
 16. A pack is data only. `cleanPack()` decides what is allowed. Try every `solution` in the editor before you add a pack to `packs/`.
 17. Only free and legal videos, books and websites in `links`. Open each link before you add it.
 18. In a chat, don't rewrite whole files. Give the exact lines to find, and the exact lines to put there instead.
+19. `desktop/` makes the Mac and Windows apps out of the same files. A new folder must also go into `extraResources` in
+    `desktop/package.json`. `window.desktop` exists only in the app. Packages are allowed only in `desktop/` and `tests/`, never in the editor.
+20. `tests/` tries the editor as an iPad, a Pixel 4 XL and more. GitHub runs it after a change in `desktop/` or `tests/`, or with the button.

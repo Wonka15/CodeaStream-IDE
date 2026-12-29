@@ -6,7 +6,7 @@
    🟣 BEGINNER TIP: change a color in one of the two lists below, and it changes everywhere.
    🟣 FIND A PART FAST: press Ctrl+F (Cmd+F on a Mac) and search for a hashtag:
       #COLORS  #DARK  #BASICS  #TOP-BAR  #STREAM  #LANGUAGES  #EDITOR  #CODE-COLORS  #CHECK-BAR
-      #SIGNS  #RESULT  #BUDDY  #WINDOWS  #LEARN  #TASK  #ASK-AI  #PHONE  #CALM
+      #SIGNS  #RESULT  #BUDDY  #WINDOWS  #LEARN  #TASK  #ASK-AI  #PHONE  #TABLET  #SIDEWAYS  #CALM
    🔴 DEBUG: a change does nothing? Check the line before it for a missing ; or }  */
 
 :root {
@@ -325,6 +325,45 @@ div.row:hover { background: transparent; }
   #buddy { gap: 10px; min-height: 64px; padding: 6px 12px max(6px, env(safe-area-inset-bottom)); }
   #buddy svg { width: 60px; height: 44px; }
   #buddy p { font-size: 15px; line-height: 1.35; }
+}
+
+/* ------------------------------------------------------------
+   #TABLET   iPads and other touch screens: a little more room for fingers, and less around the code while the keyboard is open
+   ------------------------------------------------------------ */
+@media (pointer: coarse) {
+  .small, .tabs button, .parts button { min-height: 40px; }
+  .keyboard .sides, .keyboard .tools { display: none; }
+  .keyboard #buddy { min-height: 0; padding-block: 4px; }
+  .keyboard #buddy svg { width: 44px; height: 32px; }
+  .keyboard #check { max-height: 74px; }
+}
+
+/* ------------------------------------------------------------
+   #SIDEWAYS   A phone held sideways: very wide and very low. Everything around the code gets small
+   ------------------------------------------------------------ */
+@media (max-height: 480px) and (min-width: 560px) {
+  header { flex-wrap: nowrap; gap: 6px; padding: 4px 10px; }
+  h1 span { display: none; }
+  header button { padding: 4px 10px; }
+  .tools { order: 0; flex: none; }
+  .tools button { flex: none; padding: 4px 10px; }
+  .sides { display: none; }
+  main { grid-template-columns: 1fr 1fr; gap: 8px; padding: 4px 8px 0; }
+  [data-side="code"] .result-side, [data-side="result"] .code-side { display: flex; }
+  .stream { display: none; }
+  .tabs { padding: 4px 8px 0; }
+  .tabs button { min-height: 32px; padding: 2px 12px; }
+  .file-row { min-height: 26px; padding: 0 10px; }
+  #signs { padding: 4px 2px; }
+  #signs button { padding: 3px 8px; }
+  #check { display: flex; gap: 10px; align-items: baseline; max-height: 34px; padding: 4px 10px; font-size: 14px; }
+  #check > * { flex: none; margin: 0; }
+  #check ul { flex: 1; }
+  #task { max-height: 60px; padding: 4px 10px; }
+  #buddy { min-height: 0; padding: 2px 10px; }
+  #buddy svg { width: 36px; height: 26px; }
+  #buddy p { font-size: 14px; line-height: 1.25; }
+  .keyboard .tabs, .keyboard .file-row { display: none; }
 }
 
 /* ------------------------------------------------------------

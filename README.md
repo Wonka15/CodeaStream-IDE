@@ -5,6 +5,27 @@
 My personal code editor, made for learning. Choose a language, and the whole editor switches to it: the colors, the checker, the
 lessons and the AI questions. It runs in the browser, on a computer, a tablet or a phone. Nothing to install, no account.
 
+## 📥 Get the app
+
+| Device | How |
+| --- | --- |
+| 🍎 **Mac**, Intel or Apple silicon, macOS 13 or newer | [CodeStream-Mac.dmg](https://github.com/Wonka15/CodeaStream-IDE/releases/latest/download/CodeStream-Mac.dmg) |
+| 🪟 **Windows** 10 or 11 | [CodeStream-Windows-Setup.exe](https://github.com/Wonka15/CodeaStream-IDE/releases/latest/download/CodeStream-Windows-Setup.exe), or the [portable one](https://github.com/Wonka15/CodeaStream-IDE/releases/latest/download/CodeStream-Windows-Portable.exe) without installing |
+| 📱 **iPad and iPhone** | Open the website in Safari, press Share, then **Add to Home Screen** |
+| 🤖 **Pixel and other Android phones** | Open the website in Chrome, press the three dots, then **Add to Home screen** |
+
+Everything is inside. After that, it works without internet.
+
+**The first start shows a warning,** because a certificate from Apple or Microsoft costs money, and this app has none.
+
+- **Mac:** open the .dmg and drag the app into Applications. Open it once and close the warning. Then go to **System Settings >
+  Privacy & Security**, scroll down, and press **Open Anyway**
+- **Windows:** press **More info**, then **Run anyway**
+
+🟣 **Good to know:** the app has its own copy of the editor and its own projects. To move projects, use **Menu > Works without internet**
+and make a backup. A change on GitHub reaches the website by itself, but not the app: open **Actions > Desktop apps > Run workflow**, wait
+about 15 minutes, and download the app again. Your projects stay.
+
 ## 🗣️ Nine languages
 
 | Language | Checks while you type | Runs right here |

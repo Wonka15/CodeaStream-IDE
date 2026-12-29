@@ -9,7 +9,7 @@ let installNow = null;  // The browser gives us this when it can install the pag
 addEventListener('beforeinstallprompt', (event) => { event.preventDefault(); installNow = event; });
 
 // Starts the helper that keeps the copy. It only works on https and on localhost.
-const offlineReady = 'serviceWorker' in navigator && location.protocol !== 'file:'
+const offlineReady = 'serviceWorker' in navigator && location.protocol.startsWith('http')
   ? navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => true, () => false)
   : Promise.resolve(false);
 
@@ -27,6 +27,12 @@ async function openOffline() {
   find('#offline-packs').textContent = 'Get all packs';
   find('#offline').showModal();
   keepStorage();
+  // The app for Mac and Windows has everything inside already.
+  if (window.desktop) {
+    find('#offline-app').hidden = true;
+    state.textContent = 'Ready. This is the app, so everything is already on your computer. Only links and AI chats need internet.';
+    return;
+  }
   // The copy is complete when sw.js says how many files it has.
   const ready = await offlineReady;
   const count = ready ? await countCopies() : 0;

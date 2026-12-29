@@ -52,10 +52,14 @@ editor.goToLine = (line) => {
   editor.box.setSelectionRange(position, position);
 };
 
+let typing = false;  // True while we type something ourselves, so we don't answer to our own typing.
+
 // Types some text at the cursor. execCommand is old, but it is the only way that keeps "undo" working.
 editor.type = (text) => {
   editor.box.focus();
+  typing = true;
   const works = text ? document.execCommand('insertText', false, text) : document.execCommand('delete');
+  typing = false;
   if (!works) {
     editor.box.setRangeText(text, editor.box.selectionStart, editor.box.selectionEnd, 'end');
     editor.box.dispatchEvent(new Event('input'));
@@ -133,6 +137,9 @@ editor.box.addEventListener('keydown', (event) => {
 
 // iPhones and iPads turn "straight" quotes into curly ones while you type. Code only understands the straight ones.
 editor.box.addEventListener('beforeinput', (event) => {
+  if (typing) return;
+  // Some keyboards on phones don't tell which key was pressed, only that a new line comes.
+  if (event.inputType === 'insertLineBreak' && !event.isComposing) { event.preventDefault(); newLine(); return; }
   if (!event.data || event.data.length > 1 || !/[“”„‘’—]/.test(event.data)) return;
   event.preventDefault();
   editor.type(event.data.replace(/[“”„]/, '"').replace(/[‘’]/, "'").replace('—', '--'));
@@ -153,4 +160,21 @@ for (const button of document.querySelectorAll('#signs button')) {
     if (sign === 'tab') editor.type(indentOf());
     else editor.type(sign);
   });
+}
+
+// ---------------------------------------------------------------- #TOUCH-KEYBOARD
+
+// On an iPad or iPhone, the keyboard on the screen lies on top of the page. This makes the editor as high as the part you can see, so the
+// row of signs and Buddy stay above the keyboard. Other devices do that by themselves.
+function fitAboveKeyboard() {
+  const seen = window.visualViewport;
+  const covered = window.innerHeight - seen.height * seen.scale;
+  const isOpen = covered > 120 && document.activeElement === editor.box;
+  document.body.style.height = isOpen ? `${seen.height}px` : '';
+  document.body.classList.toggle('keyboard', isOpen);
+  if (isOpen) window.scrollTo(0, 0);
+}
+if (window.visualViewport) {
+  visualViewport.addEventListener('resize', fitAboveKeyboard);
+  visualViewport.addEventListener('scroll', fitAboveKeyboard);
 }

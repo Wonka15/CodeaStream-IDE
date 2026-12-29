@@ -1,0 +1,47 @@
+{
+  "name": "codestream-ide",
+  "productName": "CodeStream IDE",
+  "version": "1.0.0",
+  "description": "A personal code editor for learning, with nine languages. Works without internet.",
+  "author": "Wonka15",
+  "license": "MIT",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "mac": "electron-builder --mac --publish never",
+    "windows": "electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.15.6"
+  },
+  "build": {
+    "appId": "io.github.wonka15.codestream",
+    "copyright": "MIT, Wonka15",
+    "files": ["main.js", "preload.js", "ask.html", "ask.js"],
+    "extraResources": [
+      {
+        "from": "..",
+        "to": "web",
+        "filter": ["index.html", "style.css", "favicon.svg", "app.webmanifest", "sw.js", "AGENTS.md", "README.md", "LICENSE", "images/icon-*.png", "images/preview.jpg", "scripts/*", "languages/*", "inside/*", "packs/*", "vendor/*"]
+      }
+    ],
+    "mac": {
+      "icon": "icon.png",
+      "category": "public.app-category.education",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "minimumSystemVersion": "13.0",
+      "target": [{ "target": "dmg", "arch": ["universal"] }]
+    },
+    "dmg": { "artifactName": "CodeStream-Mac.dmg", "title": "CodeStream IDE" },
+    "win": {
+      "icon": "icon.png",
+      "target": [{ "target": "nsis", "arch": ["x64"] }, { "target": "portable", "arch": ["x64"] }]
+    },
+    "nsis": { "artifactName": "CodeStream-Windows-Setup.exe", "oneClick": true, "perMachine": false },
+    "portable": { "artifactName": "CodeStream-Windows-Portable.exe" }
+  }
+}
