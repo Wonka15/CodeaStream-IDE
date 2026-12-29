@@ -1,0 +1,12 @@
+/* 🟢 HOW IT WORKS: the look of the Result window when Python runs. The page itself has its colors in ../style.css.
+   🟣 BEGINNER TIP: --ground is the background and --ink is the text. */
+:root { --ground: #fbfdfc; --ink: #15302b; --line: #b4c6bf; --run: #ff7a55; }
+[data-theme="dark"] { --ground: #10211d; --ink: #e3efe9; --line: #3b5a52; }
+body { margin: 0; padding: 14px 16px 30px; background: var(--ground); color: var(--ink); }
+#screen { font: 16px/1.55 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0; }
+input { flex: 1 1 140px; min-width: 0; max-width: 320px; }
+input, button { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: inherit; }
+button { background: var(--run); border-color: var(--run); color: #2b0f06; font-weight: 700; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--run); outline-offset: 2px; }
+#turtle:not(:empty) { position: relative; width: 400px; height: 400px; max-width: 100%; margin: 0 auto 14px; background: #fff; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
