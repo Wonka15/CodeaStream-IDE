@@ -22,8 +22,8 @@ Everything is inside. After that, it works without internet.
   Privacy & Security**, scroll down, and press **Open Anyway**
 - **Windows:** press **More info**, then **Run anyway**
 
-🟣 **Good to know:** the app has its own copy of the editor and its own projects. To move projects, use **Menu > Works without internet**
-and make a backup. A change on GitHub reaches the website by itself, but not the app: open **Actions > Desktop apps > Run workflow**, wait
+🟣 **Good to know:** the app has its own copy of the editor and its own projects. To move projects, use **Menu > Back up
+everything**. A change on GitHub reaches the website by itself, but not the app: open **Actions > Desktop apps > Run workflow**, wait
 about 15 minutes, and download the app again. Your projects stay.
 
 ## 🗣️ Nine languages
@@ -121,6 +121,8 @@ To bring projects along, use **Menu > Back up everything**, and open that file i
 | 🔎 `scripts/check.js` | Tools that all checkers share | With care |
 | ⚙️ the rest of `scripts/` | Editor, colors, saving, running, buttons | With care |
 | 📦 `inside/` | What lives inside the Result window, and the small C engine | With care |
+| 🖥️ `desktop/` | The Mac and Windows apps | With care |
+| 📱 `tests/` | Tries the editor as an iPad, a Pixel 4 XL and more | With care |
 | 🔒 `vendor/` | Other people's code: Skulpt, Acorn, Processing.js | Never |
 
 ## #️⃣ Hashtags: find any part fast
