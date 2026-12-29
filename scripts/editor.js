@@ -2,10 +2,10 @@
 // #EDITOR   The box you type in
 // 🟢 HOW IT WORKS: it is a trick with two layers. On top is a normal text box with see-through letters: you type there. Exactly under
 //    it lies the same text in color. Because it is a normal text box, copy, paste and undo work everywhere, also on a phone.
-// 🟣 BEGINNER TIP: INDENT is how many spaces the Tab key makes, for each language.
+// 🟣 BEGINNER TIP: how many spaces the Tab key makes is written in the file of each language, as "indent".
 // 🔴 DEBUG: the cursor is not where the letters are? The two layers must have the same font, size and spacing. See #EDITOR in style.css.
 // ============================================================================
-const INDENT = { py: '    ', js: '  ', css: '  ', html: '  ' };
+const indentOf = () => LANGUAGES[editor.language].indent;
 const PAIRS = { '(': ')', '[': ']', '{': '}', '"': '"', "'": "'", '`': '`' };
 
 const editor = {
@@ -36,12 +36,13 @@ editor.redraw = () => {
   editor.lines = lines;
 };
 
-// Puts a red stripe on a line with a mistake. Line 0 takes it away.
-editor.markLine = (line) => {
+// Puts a stripe on a line: red for a mistake, blue for a tip. Line 0 takes it away.
+editor.markLine = (line, { level = 'mistake', scroll = true } = {}) => {
   editor.marker.hidden = !line;
   if (!line) return;
   editor.marker.style.setProperty('--at', line - 1);
-  editor.marker.scrollIntoView({ block: 'center', inline: 'nearest' });
+  editor.marker.dataset.level = level;
+  if (scroll) editor.marker.scrollIntoView({ block: 'center', inline: 'nearest' });
 };
 
 // Puts the cursor at the start of a line.
@@ -67,7 +68,7 @@ function shiftLines(back) {
   const start = box.value.lastIndexOf('\n', box.selectionStart - 1) + 1;
   let end = box.value.indexOf('\n', Math.max(box.selectionEnd - 1, box.selectionStart));
   if (end < 0) end = box.value.length;
-  const step = INDENT[language];
+  const step = indentOf();
   const lines = box.value.slice(start, end).split('\n')
     .map((line) => (back ? line.replace(new RegExp(`^ {1,${step.length}}|^\\t`), '') : step + line)).join('\n');
   box.setSelectionRange(start, end);
@@ -81,9 +82,9 @@ function newLine() {
   const before = box.value.slice(0, box.selectionStart), after = box.value[box.selectionEnd];
   const line = before.slice(before.lastIndexOf('\n') + 1);
   const space = line.match(/^\s*/)[0];
-  const opens = (language === 'py' ? /[:([{]\s*(#.*)?$/ : /[([{]\s*$/).test(line);
+  const opens = (['py', 'gd'].includes(language) ? /[:([{]\s*(#.*)?$/ : /[([{]\s*$/).test(line);
   const between = opens && after && PAIRS[line.trim().at(-1)] === after;
-  editor.type('\n' + space + (opens ? INDENT[language] : '') + (between ? '\n' + space : ''));
+  editor.type('\n' + space + (opens ? indentOf() : '') + (between ? '\n' + space : ''));
   if (between) box.setSelectionRange(box.selectionStart - space.length - 1, box.selectionStart - space.length - 1);
 }
 
@@ -116,7 +117,7 @@ editor.box.addEventListener('keydown', (event) => {
     if (escapePressed) return;  // First Escape, then Tab: leave the editor with the keyboard.
     event.preventDefault();
     if (event.shiftKey || box.selectionStart !== box.selectionEnd) shiftLines(event.shiftKey);
-    else editor.type(INDENT[editor.language]);
+    else editor.type(indentOf());
   } else if (event.key === 'Enter') {
     event.preventDefault();
     newLine();
@@ -149,7 +150,7 @@ for (const button of document.querySelectorAll('#signs button')) {
   button.addEventListener('pointerdown', (event) => event.preventDefault());  // Keeps the phone's keyboard open.
   button.addEventListener('click', () => {
     const sign = button.dataset.sign || button.textContent;
-    if (sign === 'tab') editor.type(INDENT[editor.language]);
+    if (sign === 'tab') editor.type(indentOf());
     else editor.type(sign);
   });
 }

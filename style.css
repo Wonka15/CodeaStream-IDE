@@ -5,8 +5,8 @@
    🟢 HOW IT WORKS: index.html says what is on the page. This file says how it looks.
    🟣 BEGINNER TIP: change a color in one of the two lists below, and it changes everywhere.
    🟣 FIND A PART FAST: press Ctrl+F (Cmd+F on a Mac) and search for a hashtag:
-      #COLORS  #DARK  #BASICS  #TOP-BAR  #STREAM  #FILE-TABS  #EDITOR  #CODE-COLORS  #SIGNS
-      #RESULT  #BUDDY  #WINDOWS  #PHONE  #CALM
+      #COLORS  #DARK  #BASICS  #TOP-BAR  #STREAM  #LANGUAGES  #EDITOR  #CODE-COLORS  #CHECK-BAR
+      #SIGNS  #RESULT  #BUDDY  #WINDOWS  #LEARN  #ASK-AI  #PHONE  #CALM
    🔴 DEBUG: a change does nothing? Check the line before it for a missing ; or }  */
 
 :root {
@@ -22,6 +22,7 @@
   --snake: #5fc08f;     /* Buddy */
   --mistake: #ffd9d0;   /* the stripe on a line with a mistake */
   --bad: #b3261e;       /* error messages */
+  --hint: #d5e4ff;      /* the stripe on a line with a tip */
   /* the words in your code */
   --word: #a8326a;
   --tool: #2459b8;
@@ -43,6 +44,7 @@
   --line: #34504a;
   --mistake: #5a2a24;
   --bad: #ffa79b;
+  --hint: #233f63;
   --word: #ff9cc3;
   --tool: #9cc2ff;
   --text: #8fe0ab;
@@ -103,13 +105,14 @@ main { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; min-he
 section { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 
 /* ------------------------------------------------------------
-   #FILE-TABS   index.html, style.css, script.js, main.py
+   #LANGUAGES   Python, JavaScript, HTML and the others
    ------------------------------------------------------------ */
-.tabs { display: flex; align-items: end; gap: 2px; overflow-x: auto; scrollbar-width: none; }
-.tabs button { flex: none; padding: 8px 14px; border: 0; border-radius: 8px 8px 0 0; color: var(--soft); }
-.tabs button:hover { color: var(--ink); }
-.tabs [aria-pressed="true"] { background: var(--panel); color: var(--ink); font-weight: 700; }
-#live-choice { display: flex; align-items: center; gap: 6px; margin-left: auto; padding: 8px 10px; cursor: pointer; }
+.tabs { display: flex; gap: 4px; flex: none; padding: 8px 12px 0; overflow-x: auto; scrollbar-width: none; }
+.tabs button { flex: none; padding: 7px 14px; border-color: transparent; border-radius: 20px; color: var(--soft); font-weight: 600; }
+.tabs button:hover:not([aria-pressed="true"]) { border-color: var(--line); color: var(--ink); }
+.tabs [aria-pressed="true"] { background: var(--ink); color: var(--panel); }
+.file-row { display: flex; align-items: center; justify-content: space-between; min-height: 38px; padding: 0 14px; border-radius: 8px 8px 0 0; background: var(--panel); border-bottom: 1px solid var(--line); color: var(--soft); font: 14px ui-monospace, Menlo, Consolas, monospace; }
+#live-choice { display: flex; align-items: center; gap: 6px; cursor: pointer; font: 15px "Avenir Next", "Segoe UI", system-ui, sans-serif; color: var(--ink); }
 #live { accent-color: var(--run); width: 17px; height: 17px; }
 
 /* ------------------------------------------------------------
@@ -123,7 +126,6 @@ section { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
   overflow: auto;
   min-height: 0;
   background: var(--panel);
-  border-radius: 0 8px 8px 8px;
   --row: calc(var(--code-size) * 1.6);
 }
 #numbers, #colors, #code {
@@ -154,7 +156,9 @@ section { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 #code::selection { background: #5fc08f66; color: transparent; }
 #editor:has(#code:focus-visible) { box-shadow: 0 0 0 2px var(--snake); }
 #marker { position: absolute; left: 0; right: 0; top: calc(12px + var(--at) * var(--row)); height: var(--row); background: var(--mistake); border-radius: 4px; }
+#marker[data-level="tip"] { background: var(--hint); }
 #colors { position: relative; }
+#code::placeholder { color: var(--soft); }
 /* iPhones and iPads push the text in a text box 3 pixels to the right. This pulls it back. */
 @supports (-webkit-touch-callout: none) {
   #code { left: -3px; width: calc(100% + 6px); }
@@ -168,6 +172,19 @@ section { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 .c-text { color: var(--text); }
 .c-number { color: var(--number); }
 .c-comment { color: var(--comment); }
+
+/* ------------------------------------------------------------
+   #CHECK-BAR   What the checker found
+   ------------------------------------------------------------ */
+#check { flex: none; max-height: 30%; overflow: auto; padding: 7px 14px; border-top: 1px solid var(--line); border-radius: 0 0 8px 8px; background: var(--panel); font-size: 15px; }
+#check strong::before { content: "\2713  "; }
+[data-state="clean"] strong, [data-state="tip"] strong { color: var(--text); }
+[data-state="mistake"] strong { color: var(--bad); }
+[data-state="empty"] strong { color: var(--soft); font-weight: 400; }
+#check[data-state="mistake"] strong::before, #check[data-state="empty"] strong::before { content: ""; }
+#check button { display: block; width: 100%; padding: 5px 0; border: 0; border-radius: 4px; color: var(--tool); text-align: left; }
+#check [data-level="mistake"] { color: var(--bad); }
+#check button:hover { text-decoration: underline; }
 
 /* ------------------------------------------------------------
    #SIGNS   The row of signs, only on touch screens
@@ -235,6 +252,33 @@ dialog form { display: flex; gap: 10px; margin-top: 14px; }
 #share-link { width: 100%; padding: 8px; border: 1px solid var(--line); border-radius: 6px; background: transparent; }
 
 /* ------------------------------------------------------------
+   #LEARN   Lessons
+   ------------------------------------------------------------ */
+h3 { margin: 22px 0 4px; font-size: 18px; }
+details { border-top: 1px solid var(--line); }
+summary { padding: 11px 6px; font-weight: 700; cursor: pointer; }
+details > :not(summary) { margin-left: 6px; margin-right: 6px; }
+details[open] { padding-bottom: 14px; }
+dialog pre { margin: 0 0 10px; padding: 12px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; font: 14px/1.55 ui-monospace, Menlo, Consolas, monospace; tab-size: 4; }
+.away { align-self: center; justify-self: center; max-width: 46ch; padding: 24px; }
+.away ul { display: grid; gap: 10px; margin: 0 0 16px; padding: 0; list-style: none; }
+a.main { display: inline-block; padding: 9px 16px; border-radius: 8px; text-decoration: none; }
+
+/* ------------------------------------------------------------
+   #ASK-AI   Questions and answers
+   ------------------------------------------------------------ */
+#ai-wishes label { display: block; padding: 6px 0; cursor: pointer; }
+#ai-wishes input:not(#own-question) { accent-color: var(--run); width: 17px; height: 17px; margin: 0 6px 0 0; vertical-align: -3px; }
+#own-question, dialog textarea, #connect input { width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: inherit; font: inherit; }
+#own-question { margin: 6px 0; }
+#question { font-size: 14px; }
+.chats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+#connect { flex-direction: column; }
+#connect button { align-self: start; }
+#ai-words { margin: 12px 0 0; color: var(--ink); font-weight: 600; }
+#answer-place p { margin: 12px 0; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* ------------------------------------------------------------
    #PHONE   Changes for small screens
    ------------------------------------------------------------ */
 @media (max-width: 760px) {
@@ -242,14 +286,15 @@ dialog form { display: flex; gap: 10px; margin-top: 14px; }
   h1 span { display: none; }
   h1 svg { width: 34px; }
   .tools { order: 5; flex: 1 1 100%; }
-  .tools button { flex: 1; padding: 7px 4px; }
+  .tools button { flex: 1; padding: 7px 2px; font-size: 15px; white-space: nowrap; }
+  #check { max-height: 112px; }
   .sides { display: flex; gap: 6px; padding: 8px 10px 0; }
   .sides button { flex: 1; padding: 6px; }
   .sides [aria-pressed="true"] { background: var(--ink); color: var(--panel); font-weight: 700; }
   main { grid-template-columns: 1fr; padding: 8px 10px 0; }
   [data-side="code"] .result-side, [data-side="result"] .code-side { display: none; }
-  .tabs button { padding: 8px 9px; font-size: 15px; }
-  #live-choice { padding: 8px 4px; font-size: 15px; }
+  .tabs { padding: 8px 10px 0; }
+  .tabs button { padding: 6px 12px; font-size: 15px; }
   #numbers { padding-left: 8px; padding-right: 10px; }
   #buddy { gap: 10px; min-height: 64px; padding: 6px 12px max(6px, env(safe-area-inset-bottom)); }
   #buddy svg { width: 60px; height: 44px; }

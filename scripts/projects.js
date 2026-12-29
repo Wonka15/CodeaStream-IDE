@@ -1,13 +1,13 @@
 // ============================================================================
 // #SAVING  #SHARING  #FILES   Your projects
-// 🟢 HOW IT WORKS: every project has four files: html, css, js and py. They are saved in your browser's own memory (localStorage)
+// 🟢 HOW IT WORKS: every project has one file for each language. They are saved in your browser's own memory (localStorage)
 //    while you type. Nothing is sent to the internet.
 // 🟣 BEGINNER TIP: a share link holds the whole project inside the link itself. That is why it is so long.
 // 🔴 DEBUG: projects are gone? They live in one browser on one device. Clearing the browser's website data deletes them, and a private
 //    window forgets them. Use Menu > Download for anything important.
 // ============================================================================
 const STORE = 'codestream-projects';
-const FILES = ['html', 'css', 'js', 'py'];
+const FILES = Object.keys(LANGUAGES);
 
 const projects = { all: {}, id: '', canSave: true };
 
@@ -95,11 +95,12 @@ async function readShareLink() {
 
 // Saves a file to your device. A web page becomes one .html file with everything in it.
 function downloadProject(project) {
-  const python = project.tab === 'py';
+  const { runs, file } = LANGUAGES[project.tab];
+  const ending = runs === 'web' ? '.html' : file.slice(file.lastIndexOf('.'));
   const name = project.name.trim().replace(/[^\p{L}\p{N} _-]/gu, '').trim().replace(/\s+/g, '-') || 'my-project';
   const link = document.createElement('a');
-  link.href = URL.createObjectURL(new Blob([python ? project.files.py : joinPage(project.files)], { type: 'text/plain' }));
-  link.download = name + (python ? '.py' : '.html');
+  link.href = URL.createObjectURL(new Blob([runs === 'web' ? joinPage(project.files) : project.files[project.tab]], { type: 'text/plain' }));
+  link.download = name + ending;
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 10000);
   return link.download;
@@ -109,7 +110,7 @@ function downloadProject(project) {
 async function openFile(file) {
   if (file.size > 1e6) throw new Error('This file is too big. The most is 1 MB.');
   const ending = file.name.split('.').pop().toLowerCase();
-  const kind = { html: 'html', htm: 'html', css: 'css', js: 'js', py: 'py', txt: 'py' }[ending];
-  if (!kind) throw new Error('I can only open .html, .css, .js, .py and .txt files.');
+  const kind = { htm: 'html', txt: 'py', h: 'c', java: 'pde' }[ending] || (LANGUAGES[ending] && ending);
+  if (!kind) throw new Error('I can open .py, .js, .html, .css, .c, .pde, .swift, .gd and .rs files.');
   return { name: file.name.replace(/\.\w+$/, ''), tab: kind, files: { [kind]: await file.text() } };
 }

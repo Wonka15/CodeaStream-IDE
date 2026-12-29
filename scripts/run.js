@@ -12,17 +12,19 @@ const MY_JS = /<script\b[^>]*src=["']?(?:\.\/)?script\.js["']?[^>]*>\s*<\/script
 
 const run = { box: null, language: '', code: '', messages: document.querySelector('#messages') };
 
-// Runs the open file: Python for main.py, and the web page for the other three.
+// Runs the open file. HTML, CSS and JavaScript run together, as one web page.
 run.start = (files, language) => {
   run.stop();
-  run.language = language === 'py' ? 'py' : 'web';
+  run.language = LANGUAGES[language].runs;
+  run.lastMessage = '';
   run.files = { ...files };
   run.crashed = false;
   run.messages.replaceChildren();
   run.box = document.createElement('iframe');
   run.box.title = 'Result';
   run.box.setAttribute('sandbox', 'allow-scripts allow-modals allow-forms allow-popups allow-pointer-lock');
-  run.box.srcdoc = run.language === 'py' ? pythonPage(files.py) : testPage(files);
+  const makePage = { py: pythonPage, c: cPage, pde: processingPage }[run.language];
+  run.box.srcdoc = makePage ? makePage(files[language]) : testPage(files);
   document.querySelector('#result-place').replaceChildren(run.box);
   document.body.classList.add('running');
 };
@@ -63,15 +65,18 @@ function putBefore(page, tag, something, atStart = false) {
   return atStart ? something + page : page + something;
 }
 
-// The page that Python runs in.
-function pythonPage(code) {
+// A page with a screen for printed words. "scripts" are the files it needs, and "last" starts the program.
+function screenPage(scripts, last, body = '') {
   const dark = document.documentElement.dataset.theme === 'dark';
   return `<!doctype html><html lang="en" data-theme="${dark ? 'dark' : 'light'}"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width"><link rel="stylesheet" href="${HERE}inside/python.css"></head>
-<body><div id="turtle"></div><div id="screen" role="log"></div>
-<script src="${HERE}vendor/skulpt.min.js"></script><script src="${HERE}vendor/skulpt-stdlib.js"></script>
-<script src="${HERE}inside/python.js"></script><script>runPython(${asText(code)})</script></body></html>`;
+<meta name="viewport" content="width=device-width"><link rel="stylesheet" href="${HERE}inside/console.css"></head>
+<body>${body}<div id="screen" role="log"></div>
+${['inside/console.js', ...scripts].map((file) => `<script src="${HERE}${file}"></script>`).join('')}
+<script>${last}</script></body></html>`;
 }
+const pythonPage = (code) => screenPage(['vendor/skulpt.min.js', 'vendor/skulpt-stdlib.js', 'inside/python.js'], `runPython(${asText(code)})`, '<div id="turtle"></div>');
+const cPage = (code) => screenPage(['inside/c-engine.js', 'inside/c.js'], `runC(${asText(code)})`);
+const processingPage = (code) => screenPage(['vendor/processing.min.js', 'inside/processing.js'], `runProcessing(${asText(code)})`, '<canvas id="sketch"></canvas>');
 
 // Everything that comes out of the box arrives here. We only listen to our own box.
 function listen(event) {
@@ -82,9 +87,13 @@ function listen(event) {
   if (kind !== 'crash' || run.crashed) return;
   run.crashed = true;
   document.body.classList.remove('running');
-  const help = explain(String(text).replace(/^Uncaught /, ''), file === 'py' ? 'py' : 'js', run.files[file] || '', Number(line) || 0);
-  if (file && help.line) openFileAt(file, help.line);
-  buddy.say(help.words, 'oops', help.line);
+  run.lastMessage = `${line ? `Line ${line}: ` : ''}${text}`;
+  const message = String(text).replace(/^Uncaught /, '');
+  // For broken grammar the checker knows better words than the computer.
+  const known = /SyntaxError|IndentationError|Unexpected|missing|Invalid/.test(message) && LANGUAGES[file] && checkFile(file, run.files).find((note) => note.level === 'mistake');
+  const place = known ? known.line : Number(line) || 0;
+  if (file && place) openFileAt(file, place);
+  buddy.say(known ? known.words : event.data.plain ? text : explain(message, file === 'html' ? 'js' : file), 'oops', place);
 }
 addEventListener('message', listen);
 
@@ -92,8 +101,8 @@ addEventListener('message', listen);
 function finish(text) {
   document.body.classList.remove('running');
   if (run.crashed) return;
-  if (text === 'silent') buddy.say('It ran, but nothing was shown. Use print( ) to see something.', 'idle');
-  else buddy.say(run.language === 'py' ? 'It works! What happens if you change a number?' : 'Your page is running. Try it out!', 'happy');
+  if (text === 'silent') buddy.say(`It ran, but nothing was shown. Use ${run.language === 'c' ? 'printf' : 'print'}( ) to see something.`, 'idle');
+  else buddy.say({ web: 'Your page is running. Try it out!', pde: 'Your sketch is running. Touch it!' }[run.language] || 'It works! What happens if you change a number?', 'happy');
 }
 
 // Adds a line under "Messages".
@@ -103,4 +112,39 @@ function addMessage(kind, text) {
   line.textContent = String(text).slice(0, 5000);
   run.messages.append(line);
   line.scrollIntoView({ block: 'nearest' });
+}
+
+// ---------------------------------------------------------------- #AWAY   Swift, GDScript and Rust
+
+// These need their own compiler, and that is too big for a web page. So we check the code here, and offer free websites that run it.
+run.away = (code, id) => {
+  run.stop();
+  const { name, away, awayTip } = LANGUAGES[id];
+  run.messages.replaceChildren();
+  const page = document.querySelector('#away').content.cloneNode(true);
+  page.querySelector('[data-name]').textContent = name;
+  page.querySelector('[data-tip]').textContent = awayTip;
+  page.querySelector('[data-how]').textContent = away[0][2] ? 'This website runs it for free. Your code goes along: just press Run there.' : 'These websites run it for free. Your code is copied when you press one: paste it there.';
+  page.querySelector('ul').append(...away.map(([title, address, withCode]) => {
+    const line = document.createElement('li'), link = document.createElement('a');
+    link.textContent = withCode ? `Open in ${title}` : `Copy, and open ${title}`;
+    link.href = withCode && code.length < 5000 ? withCode(code) : address;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.className = 'main';
+    link.onclick = () => { copyText(code); };
+    line.append(link);
+    return line;
+  }));
+  document.querySelector('#result-place').replaceChildren(page);
+};
+
+// Copies words, so you can paste them somewhere else. Gives back if it worked.
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    return false;
+  }
 }

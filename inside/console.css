@@ -1,4 +1,4 @@
-/* 🟢 HOW IT WORKS: the look of the Result window when Python runs. The page itself has its colors in ../style.css.
+/* 🟢 HOW IT WORKS: the look of the Result window when Python, C or Processing runs. The page itself has its colors in ../style.css.
    🟣 BEGINNER TIP: --ground is the background and --ink is the text. */
 :root { --ground: #fbfdfc; --ink: #15302b; --line: #b4c6bf; --run: #ff7a55; }
 [data-theme="dark"] { --ground: #10211d; --ink: #e3efe9; --line: #3b5a52; }
@@ -10,3 +10,4 @@ input, button { font: inherit; padding: 6px 10px; border: 1px solid var(--line);
 button { background: var(--run); border-color: var(--run); color: #2b0f06; font-weight: 700; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--run); outline-offset: 2px; }
 #turtle:not(:empty) { position: relative; width: 400px; height: 400px; max-width: 100%; margin: 0 auto 14px; background: #fff; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+#sketch { display: block; margin: 0 auto 14px; max-width: 100%; outline: none; touch-action: none; }

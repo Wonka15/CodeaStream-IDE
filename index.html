@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>CodeStream IDE: a small code editor with a Buddy</title>
-<meta name="description" content="Write Python and web pages right in the browser, on a computer, tablet or phone. Buddy explains mistakes in plain words.">
+<meta name="description" content="A personal code editor for learning: Python, JavaScript, HTML, CSS, C, Processing, Swift, GDScript and Rust. It checks while you type and explains mistakes in plain words.">
 <meta name="theme-color" content="#15302b">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="style.css">
@@ -19,14 +19,17 @@
      🟣 FIND A PART FAST: press Ctrl+F (Cmd+F on a Mac) and search for one of these hashtags.
 
         #TOP-BAR         the name of the project, and the big buttons
-        #FILE-TABS       index.html, style.css, script.js, main.py
+        #LANGUAGES       the row where you choose a language (the languages themselves are in the folder "languages")
         #EDITOR          the box you type in
+        #CHECK-BAR       what the checker found
         #SIGNS           the row of ( ) { } for phones
         #RESULT          where your code runs
+        #AWAY            for languages that run on another website
         #BUDDY           the snake and what it says
         #PROJECT-LIST    the window with your projects
-        #EXAMPLE-LIST    the window with examples
-        #MENU            open, download, share, colors, text size
+        #LEARN           lessons and examples
+        #ASK-AI          questions for Claude, ChatGPT, Qwen, or your own model
+        #MENU            open, download, share, tidy, colors, text size
 
      🎨 THE COLORS IN THESE NOTES
         🟢 how it works      🟣 safe for you to change      🔴 look here when something breaks
@@ -41,13 +44,17 @@
   <input id="name" aria-label="Name of the project" autocomplete="off" spellcheck="false" maxlength="60">
   <div class="tools">
     <button type="button" data-open="projects">Projects</button>
-    <button type="button" data-open="examples">Examples</button>
+    <button type="button" data-open="learn">Learn</button>
+    <button type="button" data-open="ai">Ask AI</button>
     <button type="button" data-open="menu">Menu</button>
   </div>
   <button type="button" id="stop">Stop</button>
   <button type="button" id="run" title="Ctrl + Enter, or Cmd + Enter">Run</button>
 </header>
 <div class="stream" aria-hidden="true"></div>
+
+<!-- #LANGUAGES   🟢 scripts/main.js puts one button in here for each file in the folder "languages". -->
+<div class="tabs" role="group" aria-label="Language"></div>
 
 <!-- 🟢 Only on phones: switches between your code and the result. -->
 <div class="sides" role="group" aria-label="Show">
@@ -58,14 +65,8 @@
 <main>
   <section class="code-side" aria-label="Code">
 
-    <!-- #FILE-TABS -->
-    <div class="tabs" role="group" aria-label="Files">
-      <button type="button" data-tab="html">index.html</button>
-      <button type="button" data-tab="css">style.css</button>
-      <button type="button" data-tab="js">script.js</button>
-      <button type="button" data-tab="py">main.py</button>
-      <label id="live-choice" title="Runs by itself while you type"><input type="checkbox" id="live"> Live</label>
-    </div>
+    <div class="file-row"><span id="file">main.py</span>
+      <label id="live-choice" title="Runs by itself while you type"><input type="checkbox" id="live"> Live</label></div>
 
     <!-- #EDITOR   🟢 Two layers: #code is where you type, #colors under it shows the same text in color. See scripts/editor.js. -->
     <div id="editor">
@@ -76,6 +77,9 @@
         <textarea id="code" aria-label="Your code. Press Escape and then Tab to leave." wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
       </div>
     </div>
+
+    <!-- #CHECK-BAR   🟢 checkNow() in scripts/main.js fills it, a moment after your last key. -->
+    <div id="check" role="status" data-state="empty"></div>
 
     <!-- #SIGNS   🟣 BEGINNER TIP: add a sign you need often. Copy one button. -->
     <div id="signs" role="group" aria-label="Signs">
@@ -96,6 +100,15 @@
   <section class="result-side" aria-label="Result">
     <div id="result-place"></div>
     <template id="nothing-yet"><p class="nothing">Press <strong>Run</strong> to see your code come alive.</p></template>
+    <!-- #AWAY   🟢 Shown for Swift, GDScript and Rust. The links come from "away" in the file of the language. -->
+    <template id="away">
+      <div class="away">
+        <h2>Run your <span data-name></span></h2>
+        <p>This language needs its own compiler, and that is too big for this page. <span data-how></span></p>
+        <ul></ul>
+        <p data-tip></p>
+      </div>
+    </template>
     <ul id="messages" aria-label="Messages"></ul>
   </section>
 </main>
@@ -120,33 +133,89 @@
   <form method="dialog"><button type="button" id="new" class="main">New project</button> <button>Close</button></form>
 </dialog>
 
-<!-- #EXAMPLE-LIST   🟣 BEGINNER TIP: the examples are in scripts/examples.js. You can add your own. -->
-<dialog id="examples" aria-labelledby="examples-title">
-  <h2 id="examples-title">Examples</h2>
+<!-- #LEARN   🟣 BEGINNER TIP: the lessons are at the end of each file in "languages". The examples are in scripts/examples.js. -->
+<dialog id="learn" aria-labelledby="learn-title">
+  <h2 id="learn-title">Learn</h2>
+  <p id="learn-about"></p>
+  <div id="lesson-list"></div>
+  <h3>Examples</h3>
   <p>Each one opens as a new project. Your own code stays safe.</p>
   <ul id="example-list"></ul>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+
+<!-- #ASK-AI   🟢 scripts/ai.js writes the question. 🟣 BEGINNER TIP: another chat website? Copy one of the three links. -->
+<dialog id="ai" aria-labelledby="ai-title">
+  <h2 id="ai-title">Ask an AI</h2>
+  <div id="ai-wishes">
+    <label><input type="radio" name="wish" value="fix" checked> Find my mistake</label>
+    <label><input type="radio" name="wish" value="explain"> Explain this code</label>
+    <label><input type="radio" name="wish" value="review"> How can it be better?</label>
+    <label><input type="radio" name="wish" value="task"> Give me an exercise</label>
+    <input id="own-question" placeholder="Or ask your own question" aria-label="Your own question">
+    <label><input type="checkbox" id="hint" checked> Only a hint first, so I learn it</label>
+  </div>
+
+  <h3>1. Ask</h3>
+  <p>This copies your question and your code, and opens the chat. Paste it there.</p>
+  <div class="chats">
+    <a class="main" data-chat href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>
+    <a class="main" data-chat href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>
+    <a class="main" data-chat href="https://chat.qwen.ai/" target="_blank" rel="noopener">Qwen</a>
+  </div>
+  <details id="question-box"><summary>See the question</summary><textarea id="question" rows="8" readonly aria-label="The question"></textarea></details>
+  <details>
+    <summary>Use my own model</summary>
+    <p>For Ollama or LM Studio on your computer, or a service with an API key. Your code is sent to this address when you press Send. The key is never saved.</p>
+    <form id="connect">
+      <label>Address <input id="ai-address" autocomplete="off" spellcheck="false" placeholder="http://localhost:11434/v1"></label>
+      <label>Model <input id="ai-model" autocomplete="off" spellcheck="false" placeholder="qwen2.5-coder"></label>
+      <label>Key, if it needs one <input id="ai-key" type="password" autocomplete="off"></label>
+      <button id="send" class="main">Send</button>
+    </form>
+  </details>
+  <p id="ai-words" role="status"></p>
+
+  <h3>2. Bring the answer back</h3>
+  <textarea id="answer" rows="3" placeholder="Paste the answer here" aria-label="Paste the answer here"></textarea>
+  <div id="answer-place"></div>
   <form method="dialog"><button>Close</button></form>
 </dialog>
 
 <!-- #MENU -->
 <dialog id="menu" aria-labelledby="menu-title">
   <h2 id="menu-title">Menu</h2>
-  <label class="row file"><strong>Open a file</strong><span>.html, .css, .js or .py from your device</span><input type="file" id="open-file" accept=".html,.htm,.css,.js,.py,.txt"></label>
+  <label class="row file"><strong>Open a file</strong><span>From your device, as a new project</span><input type="file" id="open-file" accept=".html,.htm,.css,.js,.py,.txt,.c,.h,.pde,.java,.swift,.gd,.rs"></label>
   <button type="button" class="row" id="download"><strong>Download</strong><span>Save this project as a file</span></button>
   <button type="button" class="row" id="share"><strong>Share</strong><span>Make a link with your code in it</span></button>
   <div id="share-place" hidden><p id="share-words" role="status"></p><input id="share-link" readonly aria-label="Link"></div>
+  <button type="button" class="row" id="tidy"><strong>Tidy</strong><span>Clean up spaces, tabs and empty lines</span></button>
   <button type="button" class="row" id="theme"></button>
   <div class="sizes">Text size <button type="button" id="smaller" aria-label="Smaller">A&minus;</button> <button type="button" id="bigger" aria-label="Bigger">A+</button></div>
   <form method="dialog"><button>Close</button></form>
 </dialog>
 
-<!-- 🟢 The order matters: main.js comes last, because it uses all the others. -->
+<!-- 🟢 The order matters: first the tools, then the languages, then everything that uses them. main.js comes last.
+     🟣 BEGINNER TIP: the order of the languages here is the order of the buttons. -->
 <script src="scripts/colors.js"></script>
-<script src="scripts/editor.js"></script>
+<script src="scripts/check.js"></script>
 <script src="scripts/buddy.js"></script>
+
+<script src="languages/python.js"></script>
+<script src="languages/javascript.js"></script>
+<script src="languages/html.js"></script>
+<script src="languages/css.js"></script>
+<script src="languages/c.js"></script>
+<script src="languages/processing.js"></script>
+<script src="languages/swift.js"></script>
+<script src="languages/gdscript.js"></script>
+<script src="languages/rust.js"></script>
+
+<script src="scripts/editor.js"></script>
 <script src="scripts/projects.js"></script>
 <script src="scripts/run.js"></script>
 <script src="scripts/examples.js"></script>
+<script src="scripts/ai.js"></script>
 <script src="scripts/main.js"></script>
 </body>
 </html>

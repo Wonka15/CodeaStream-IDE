@@ -1,6 +1,6 @@
 // ============================================================================
-// #EXAMPLES   The projects behind the "Examples" button
-// 🟢 HOW IT WORKS: each example is one project. "tab" is the file that opens first. main.js shows them as a list.
+// #EXAMPLES   Small finished projects, at the end of the "Learn" window
+// 🟢 HOW IT WORKS: each example is one project. "tab" is the language that opens first. main.js shows the ones that fit to your language.
 // 🟣 BEGINNER TIP: add your own! Copy one block from { to }, and change the name, the words and the code. Code goes between two
 //    `backticks`, so it can have many lines.
 // 🔴 DEBUG: the list is empty? A comma between two blocks, or a backtick, is missing.
@@ -189,41 +189,178 @@ document.querySelector("#clear").onclick = () => {
 `,
     },
   },
+  {
+    name: 'Guess in C', about: 'Read a number with scanf and compare', tab: 'c',
+    files: { c: `#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+int main(void) {
+    srand(time(NULL));             // start the dice somewhere new
+    int secret = rand() % 20 + 1;  // 1 to 20
+    int guess = 0, tries = 0;
+
+    printf("I picked a number from 1 to 20.\\n");
+    while (guess != secret) {
+        printf("Your guess: ");
+        scanf("%d", &guess);
+        tries++;
+        if (guess < secret) printf("Too low!\\n");
+        if (guess > secret) printf("Too high!\\n");
+    }
+    printf("Yes! You needed %d tries.\\n", tries);
+    return 0;
+}
+` },
+  },
+  {
+    name: 'Knights in C', about: 'struct, pointers and a small fight', tab: 'c',
+    files: { c: `#include <stdio.h>
+
+struct Knight {
+    char name[20];
+    int health;
+    int power;
+};
+
+// The * means: we get the real knight, not a copy.
+void hit(struct Knight *target, struct Knight *attacker) {
+    target->health -= attacker->power;
+    printf("%s hits %s. %s has %d left.\\n",
+        attacker->name, target->name, target->name, target->health);
+}
+
+int main(void) {
+    struct Knight red = {"Red", 100, 30};
+    struct Knight blue = {"Blue", 80, 40};
+
+    while (red.health > 0 && blue.health > 0) {
+        hit(&blue, &red);
+        if (blue.health > 0) hit(&red, &blue);
+    }
+    printf("%s wins!\\n", red.health > 0 ? red.name : blue.name);
+    return 0;
+}
+` },
+  },
+  {
+    name: 'Bouncing balls', about: 'A class, a list, and movement', tab: 'pde',
+    files: { pde: `Ball[] balls = new Ball[12];
+
+void setup() {
+  size(400, 400);
+  noStroke();
+  for (int i = 0; i < balls.length; i++) {
+    balls[i] = new Ball();
+  }
+}
+
+void draw() {
+  background(21, 48, 43);
+  for (int i = 0; i < balls.length; i++) {
+    balls[i].move();
+    balls[i].show();
+  }
+}
+
+class Ball {
+  float x = random(50, 350);
+  float y = random(50, 350);
+  float speedX = random(-3, 3);
+  float speedY = random(-3, 3);
+  float big = random(15, 50);
+  color paint = color(random(120, 255), random(120, 220), 140);
+
+  void move() {
+    x += speedX;
+    y += speedY;
+    if (x < big / 2 || x > width - big / 2) speedX = -speedX;
+    if (y < big / 2 || y > height - big / 2) speedY = -speedY;
+  }
+
+  void show() {
+    fill(paint);
+    ellipse(x, y, big, big);
+  }
+}
+` },
+  },
+  {
+    name: 'Player for Godot', about: 'Walk and jump, for a CharacterBody2D', tab: 'gd',
+    files: { gd: `extends CharacterBody2D
+# Put this on a CharacterBody2D with a CollisionShape2D and a Sprite2D.
+
+const SPEED = 300.0
+const JUMP = -400.0
+
+func _physics_process(delta):
+	# Fall, when there is no floor.
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+
+	# Jump with the space bar.
+	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+		velocity.y = JUMP
+
+	# Walk with the arrow keys.
+	var direction = Input.get_axis("ui_left", "ui_right")
+	velocity.x = direction * SPEED
+	move_and_slide()
+` },
+  },
+  {
+    name: 'Shopping list in Swift', about: 'struct, a list, and adding up', tab: 'swift',
+    files: { swift: `struct Item {
+    let name: String
+    var price: Double
+}
+
+let list = [
+    Item(name: "Apples", price: 2.5),
+    Item(name: "Bread", price: 3.0),
+    Item(name: "Cheese", price: 6.25),
+]
+
+var total = 0.0
+for item in list {
+    print("\\(item.name) costs \\(item.price)")
+    total += item.price
+}
+print("Together: \\(total)")
+` },
+  },
+  {
+    name: 'Knights in Rust', about: 'struct, impl and mut', tab: 'rs',
+    files: { rs: `struct Knight {
+    name: String,
+    health: i32,
+}
+
+impl Knight {
+    // &mut self means: this may change the knight.
+    fn hit(&mut self, damage: i32) {
+        self.health -= damage;
+        println!("{} has {} left.", self.name, self.health);
+    }
+}
+
+fn main() {
+    let mut hero = Knight {
+        name: String::from("Red"),
+        health: 100,
+    };
+
+    while hero.health > 0 {
+        hero.hit(35);
+    }
+    println!("{} is out!", hero.name);
+}
+` },
+  },
 ];
 
-// What a new, empty project starts with.
+// What a new, empty project starts with. Each language has its own beginning, in its file in the folder "languages".
 const STARTER = {
-  name: 'My project', tab: 'html',
-  files: {
-    html: `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My page</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <h1>Hello!</h1>
-  <p>Change these words, then press Run.</p>
-  <script src="script.js"></script>
-</body>
-</html>
-`,
-    css: `body {
-  margin: 40px;
-  font-family: sans-serif;
-  background: #fff3d6;
-}
-`,
-    js: `// Words from here show up under "Messages".
-console.log("Hello from JavaScript!");
-`,
-    py: `# This is Python. Press Run!
-print("Hello from Python!")
-
-for number in range(1, 6):
-    print(number, "times 7 is", number * 7)
-`,
-  },
+  name: 'My project', tab: 'py',
+  files: Object.fromEntries(Object.values(LANGUAGES).map((language) => [language.id, language.starter])),
 };
