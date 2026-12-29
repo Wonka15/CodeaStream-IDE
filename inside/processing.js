@@ -30,7 +30,7 @@ function runProcessing(code) {
     const redraw = sketch.redraw;
     sketch.redraw = () => { try { redraw(); } catch (problem) { stop(problem); } };
     canvas.focus();
-    setTimeout(() => { if (!broken) send('done'); }, 150);
+    setTimeout(() => { if (!broken) send('done', '', { output: screenPlace.textContent }); }, 150);
   } catch (problem) {
     stop(problem);
   }

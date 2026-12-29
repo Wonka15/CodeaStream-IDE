@@ -32,6 +32,13 @@ int main(void) {
     return 0;
 }
 `,
+  // 🟣 BEGINNER TIP: a new video, book or website? Copy one line: what it is, its name, a few words, and the address.
+  links: [
+    ['video', 'C full course, Bro Code', 'One lively video for beginners, with small games.', 'https://www.youtube.com/watch?v=87SH2Cn0s9A'],
+    ['video', 'Harvard CS50', 'The famous first course about computers. It starts with C.', 'https://cs50.harvard.edu/x/'],
+    ['book', 'Beej’s Guide to C', 'Funny and very clear. Read online, or save the PDF.', 'https://beej.us/guide/bgc/'],
+    ['book', 'Beej’s Guide to C (PDF)', 'The same book as one file, to read without internet.', 'https://beej.us/guide/bgc/pdf/bgc_A4.pdf'],
+  ],
   learn: [
     ['show', 'Show something', '%d is the place for a whole number, %s for a text. \\n starts a new line.', '#include <stdio.h>\n\nint main(void) {\n    printf("Hello!\\n");\n    printf("2 + 3 is %d\\n", 2 + 3);\n    return 0;\n}'],
     ['name', 'Remember something', 'In C you say what kind it is: int is a whole number, double has a point.', 'int age = 7;\ndouble price = 2.5;\nchar letter = \'A\';\nage = age + 1;\nprintf("%d %.2f %c\\n", age, price, letter);'],

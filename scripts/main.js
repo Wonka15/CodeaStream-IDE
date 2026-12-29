@@ -1,13 +1,13 @@
 // ============================================================================
 // #MAIN   Connects the buttons with everything else
 // 🟢 HOW IT WORKS: the other files each know one thing. This one says what happens when you press something.
-//    #TABS  #CHECK-BAR  #RUN-BUTTON  #PROJECT-LIST  #LEARN  #ASK-AI  #MENU-BUTTONS  #SETTINGS  #START
+//    #TABS  #CHECK-BAR  #RUN-BUTTON  #PROJECT-LIST  #MENU-BUTTONS  #SETTINGS  #START
+//    The Learn window is in learn.js, and Ask AI is in ask.js.
 // 🟣 BEGINNER TIP: CHECK_WAIT is how long the checker waits after your last key, in thousandths of a second. LIVE_WAIT is how long "Live" waits.
 // 🔴 DEBUG: a button does nothing? Open the browser's console (F12). The first red line says which file and which line.
 // ============================================================================
 const CHECK_WAIT = 600;
 const LIVE_WAIT = 900;
-const find = (name) => document.querySelector(name);
 
 // ---------------------------------------------------------------- #TABS
 
@@ -37,6 +37,7 @@ function openTab(tab) {
   find('#live-choice').hidden = language.runs !== 'web';
   find('#run').textContent = language.runs === 'away' ? 'Check & run' : 'Run';
   projects.save();
+  showTask();
   checkNow();
 }
 
@@ -164,7 +165,7 @@ function runAway(code, tab) {
   run.away(code, tab);
   const wrong = checkFile(tab, projects.now().files).find((note) => note.level === 'mistake');
   if (wrong) buddy.say(wrong.words, 'oops', wrong.line);
-  else buddy.say(`I found no mistakes. A real ${LANGUAGES[tab].name} compiler is even stricter, so try it there too.`, 'happy');
+  else if (!judgeTask('')) buddy.say(`I found no mistakes. A real ${LANGUAGES[tab].name} compiler is even stricter, so try it there too.`, 'happy');
 }
 find('#run').onclick = () => runCode();
 find('#stop').onclick = () => {
@@ -181,32 +182,18 @@ addEventListener('keydown', (event) => {
 
 for (const button of document.querySelectorAll('[data-open]')) {
   button.onclick = () => {
-    if (button.dataset.open === 'projects') listProjects();
-    if (button.dataset.open === 'learn') listLessons();
-    if (button.dataset.open === 'ai') openAi();
-    find(`#${button.dataset.open}`).showModal();
+    const { open } = button.dataset;
+    if (open === 'learn') return openLearn();
+    if (open === 'ai') return openAi();
+    if (open === 'offline') { closeAll(); return openOffline(); }
+    if (open === 'projects') listProjects();
+    find(`#${open}`).showModal();
   };
 }
 for (const dialog of document.querySelectorAll('dialog')) {
   // A click beside the window closes it.
   dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
 }
-const closeAll = () => document.querySelectorAll('dialog[open]').forEach((dialog) => dialog.close());
-
-// Makes one big button for a list: a title with some words under it.
-function listButton(title, words, whenPressed) {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'row';
-  const strong = document.createElement('strong');
-  const small = document.createElement('span');
-  strong.textContent = title;
-  small.textContent = words;
-  button.append(strong, small);
-  button.onclick = whenPressed;
-  return button;
-}
-
 // ---------------------------------------------------------------- #PROJECT-LIST
 
 // Fills the list of projects, the newest first.
@@ -251,103 +238,6 @@ find('#new').onclick = () => {
   find('#name').select();
 };
 
-// ---------------------------------------------------------------- #LEARN
-
-// Fills the window with lessons and examples for the open language. The lesson you had open stays open in the next language, so you can
-// compare how each one does the same thing.
-let openLesson = 'show';
-function listLessons() {
-  const { id, name, about, learn, runs } = LANGUAGES[projects.now().tab];
-  find('#learn-title').textContent = `Learn ${name}`;
-  find('#learn-about').textContent = about;
-  find('#lesson-list').replaceChildren(...learn.map(([topic, title, words, code]) => {
-    const lesson = document.createElement('details'), summary = document.createElement('summary');
-    const text = document.createElement('p'), box = document.createElement('pre'), button = document.createElement('button');
-    summary.textContent = title;
-    text.textContent = words;
-    box.innerHTML = colorCode(code, id);
-    button.type = 'button';
-    button.textContent = 'Put it in my code';
-    button.onclick = () => { closeAll(); showSide('code'); insertLesson(code); };
-    lesson.append(summary, text, box, button);
-    lesson.name = 'lesson';
-    lesson.open = topic === openLesson;
-    lesson.ontoggle = () => { if (lesson.open) openLesson = topic; };
-    return lesson;
-  }));
-  const fits = (example) => example.tab === id || (runs === 'web' && LANGUAGES[example.tab].runs === 'web');
-  find('#example-list').replaceChildren(...EXAMPLES.filter(fits).map((example) => {
-    const line = document.createElement('li');
-    line.append(listButton(example.name, example.about, () => {
-      projects.add(example);
-      closeAll();
-      openProject();
-      buddy.say('This is your own copy. Press Run, then change something and run it again.', 'idle');
-    }));
-    return line;
-  }));
-}
-
-// Puts a lesson where the cursor is, on its own lines, and as far to the right as the line there.
-function insertLesson(code) {
-  const { box } = editor, before = box.value.slice(0, box.selectionStart);
-  const line = before.slice(before.lastIndexOf('\n') + 1), space = line.match(/^\s*/)[0];
-  editor.type(`${line.trim() ? `\n${space}` : ''}${code.replace(/\n(?=.)/g, `\n${space}`)}\n`);
-  buddy.say('There it is. To take it out again, undo with Ctrl + Z.', 'idle');
-}
-
-// ---------------------------------------------------------------- #ASK-AI
-
-const wishNow = () => ({ wish: find('[name="wish"]:checked').value, own: find('#own-question').value, hint: find('#hint').checked });
-
-// Writes the question fresh each time something changes.
-const writeQuestion = () => { find('#question').value = makeQuestion(wishNow()); };
-function openAi() {
-  find('#ai-title').textContent = `Ask an AI about your ${LANGUAGES[projects.now().tab].name}`;
-  find('#ai-words').textContent = '';
-  writeQuestion();
-}
-find('#ai-wishes').oninput = writeQuestion;
-
-// The three free chats: copy the question first, and then the link opens by itself.
-for (const link of document.querySelectorAll('[data-chat]')) {
-  link.onclick = async () => {
-    const works = await copyText(find('#question').value);
-    find('#ai-words').textContent = works ? 'Copied! Paste it into the chat. Then copy the answer and come back here.' : 'Copy the question yourself: tap into the box, choose all, copy.';
-    if (!works) find('#question-box').open = true;
-  };
-}
-
-// Puts code from an answer into the open file. Undo brings the old code back.
-function useCode(code) {
-  closeAll();
-  showSide('code');
-  editor.box.focus();
-  editor.box.select();
-  editor.type(code);
-  buddy.say('Your file has the new code. Read what changed! Ctrl + Z brings the old one back.', 'happy');
-}
-find('#answer').oninput = (event) => showAnswer(event.target.value, find('#answer-place'), useCode);
-
-// Your own model. The key is only kept while this page is open. It is never saved.
-find('#connect').onsubmit = async (event) => {
-  event.preventDefault();
-  const button = find('#send');
-  settings.ai = { address: find('#ai-address').value, model: find('#ai-model').value };
-  useSettings();
-  button.disabled = true;
-  find('#ai-words').textContent = 'Thinking. This can take a minute...';
-  try {
-    const answer = await askModel({ ...settings.ai, key: find('#ai-key').value.trim() }, find('#question').value);
-    find('#ai-words').textContent = '';
-    showAnswer(answer, find('#answer-place'), useCode);
-    find('#answer-place').scrollIntoView({ block: 'nearest' });
-  } catch (problem) {
-    find('#ai-words').textContent = problem.message;
-  }
-  button.disabled = false;
-};
-
 // ---------------------------------------------------------------- #MENU-BUTTONS
 
 find('#open-file').onchange = async (event) => {
@@ -356,11 +246,15 @@ find('#open-file').onchange = async (event) => {
   closeAll();
   if (!file) return;
   try {
+    if (/\.json$/i.test(file.name)) {
+      const words = openJson(await file.text());
+      return buddy.say(words, 'happy');
+    }
     projects.add(await openFile(file));
     openProject();
     buddy.say(`Opened ${file.name} as a new project.`, 'happy');
   } catch (problem) {
-    buddy.say(problem.message, 'oops');
+    buddy.say(problem instanceof SyntaxError ? 'I can’t read this file. It is broken, or it is something else.' : problem.message, 'oops');
   }
 };
 
@@ -434,6 +328,7 @@ find('#live').onchange = (event) => { settings.live = event.target.checked; useS
 async function start() {
   useSettings();
   projects.load();
+  packs.load();
   let hello = 'Hi, I’m Buddy! Choose a language, write, and I check it while you type. For ideas, press Learn.';
   let shared = null;
   try {

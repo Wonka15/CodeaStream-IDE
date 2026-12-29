@@ -25,9 +25,12 @@ are not there. Only the real compiler can say "perfect".
 - ✅ **Check while you type.** Red means it will not run. Blue is a tip. Press a line to jump there
 - 💬 **Explain in plain words.** Not "bad input", but "This line needs a colon : at the end"
 - 📚 **Learn.** Short lessons for every language. Leave one open and switch the language: you see how each one does the same thing
+- 🎯 **Practice** with small packs (2 to 3 KB). You solve a task, and Buddy checks your answer
+- 🎬 **Videos and books.** Hand-picked free ones for every language
+- ✈️ **Works without internet,** also as an app on your home screen
 - 🤖 **Ask an AI** for a hint, an explanation or an exercise, with free Claude, ChatGPT or Qwen, or with your own model
 - 💾 **Save by itself**, as many projects as you like
-- 🔗 **Share with a link**, open and download files, tidy up, light and dark colors
+- 🔗 **Share with a link**, back up everything, open and download files, tidy up, light and dark colors
 
 **Fast keys:** `Ctrl + Enter` runs, `Ctrl + S` saves, `Tab` and `Shift + Tab` move lines. On a Mac, use `Cmd`.
 
@@ -50,24 +53,50 @@ ollama pull qwen2.5-coder
 Address: `http://localhost:11434/v1`, model: `qwen2.5-coder`. This works in a browser on the same computer, not on your phone. Safari
 may block it, so use Chrome or Firefox.
 
-## 🛠️ Let an AI improve this editor
+## 🛠️ Let an AI change this editor
 
-Every language is **one file** in the folder `languages`. That is small enough for a free chat:
+Any AI can do it: free Claude, free ChatGPT, Qwen, or your own model. You don't have to find the right lines yourself.
 
-1. Open the file here on GitHub, for example `languages/python.js`, and copy it.
-2. Paste it into Claude, ChatGPT or Qwen, together with [AGENTS.md](AGENTS.md).
-3. Say what you want: "Add a lesson about dictionaries", or "Add a check for a missing return".
-4. Change the lines it gives you, press **Commit changes**, and wait about two minutes.
+1. Press **Ask AI > Change this editor**. Choose the part, and write what you want: "Add a lesson about files".
+2. Press Claude, ChatGPT or Qwen, and paste. The question already has the file and the rules of this project in it.
+3. Copy the whole answer and paste it back. The editor puts the changes into the file, and checks that nothing is broken.
+4. Press **Copy the file and open GitHub**. There, choose all, paste, and press **Commit changes**. After two minutes it is live.
+
+A change does not fit? Press the copy button under the message, send it to the AI, and let it try again. And whatever happens:
+GitHub keeps every old version. Open the file and press **History**.
+
+**A whole new language** works the same way: choose **Add a whole new language**.
+
+The small C engine (`inside/c-engine.js`) is too long for most free chats. For that one, use an AI that can open the repository.
+
+## 🎯 Learning packs
+
+Press **Learn > Practice** to get one. An AI can make new ones about anything: **Ask AI > Make a learning pack for me**, and paste the
+answer back. A pack is only words, so it can never do any harm to the editor.
+
+To put a pack here for everybody: save it as a file, upload it into the folder `packs`, and add one line for it in `packs/list.json`.
+
+## ✈️ Without internet
+
+Open the editor once with internet, then press **Menu > Take it offline**. When it says "Ready", everything works on the train:
+writing, checking, running, lessons and your packs. Only links and AI chats need internet. Swift, GDScript and Rust are checked, but
+they run on websites, so running them needs internet too.
+
+**On an iPhone or iPad,** add it to the home screen first, and then start working. The app keeps its own projects, separate from Safari.
+To bring projects along, use **Menu > Back up everything**, and open that file in the app.
 
 ## 🗺️ What is what
 
 | File or folder | What it does | Change it? |
 | --- | --- | --- |
-| 🗣️ `languages/` | **One file for each language:** colors, checks, help, lessons | **Yes!** |
+| 🗣️ `languages/` | **One file for each language:** colors, checks, help, lessons, links | **Yes!** |
+| 🎯 `packs/` | The learning packs | **Yes!** |
 | 📚 `scripts/examples.js` | The examples | **Yes!** |
 | 🎨 `style.css` | How it looks | Sometimes |
 | 📄 `index.html` | What is on the screen | Sometimes |
-| 🤖 `scripts/ai.js` | Writes the questions for the AI | Sometimes |
+| 🤖 `scripts/ai.js`, `ask.js`, `change.js` | Questions for the AI, and what to do with the answers | Sometimes |
+| 📖 `scripts/learn.js`, `packs.js` | The Learn window and the tasks | Sometimes |
+| ✈️ `sw.js`, `scripts/offline.js` | Works without internet | With care |
 | 🔎 `scripts/check.js` | Tools that all checkers share | With care |
 | ⚙️ the rest of `scripts/` | Editor, colors, saving, running, buttons | With care |
 | 📦 `inside/` | What lives inside the Result window, and the small C engine | With care |
@@ -80,6 +109,7 @@ Open a file, press **Ctrl+F** (**Cmd+F** on a Mac), and type the hashtag.
 | I want to change... | Open | Search for |
 | --- | --- | --- |
 | A lesson | `languages/...` | `learn` |
+| A video or a book | `languages/...` | `links` |
 | What the checker says | `languages/...` | `MISTAKES` |
 | What Buddy says when Python breaks | `languages/python.js` | `PY_HELP` |
 | The questions for the AI | `scripts/ai.js` | `WISHES` |
@@ -97,6 +127,7 @@ Open a file, press **Ctrl+F** (**Cmd+F** on a Mac), and type the hashtag.
 1. Copy a file in `languages`, for example `rust.js`, and give it the new name.
 2. Change what is between `addLanguage({` and `});`. Everything there has a name that says what it is.
 3. Add one line for it in `index.html`, under the other languages. The button appears by itself.
+4. Add its name to `FILES` in `sw.js`, so it works without internet.
 
 ## 🔴 Good to know
 

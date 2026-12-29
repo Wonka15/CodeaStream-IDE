@@ -81,6 +81,13 @@ fn main() {
     }
 }
 `,
+  // 🟣 BEGINNER TIP: a new video, book or website? Copy one line: what it is, its name, a few words, and the address.
+  links: [
+    ['video', 'Rust, freeCodeCamp', 'A full course for beginners, 14 hours.', 'https://www.youtube.com/watch?v=BpPEoZW5IiY'],
+    ['book', 'The Rust Programming Language', 'Everybody calls it “the book”. Official, friendly and free.', 'https://doc.rust-lang.org/book/'],
+    ['book', 'Rust by Example', 'Little text, a lot of code.', 'https://doc.rust-lang.org/rust-by-example/'],
+    ['site', 'Rustlings', 'Small broken programs that you repair.', 'https://github.com/rust-lang/rustlings'],
+  ],
   learn: [
     ['show', 'Show something', 'println! has a ! because it is a macro. { } is the place for a value.', 'fn main() {\n    println!("Hello!");\n    println!("2 + 3 is {}", 2 + 3);\n}'],
     ['name', 'Remember something', 'let never changes, unless you write mut. Rust wants you to say so.', 'let name = "Noah";\nlet mut age = 7;\nage += 1;\nprintln!("{name} {age}");'],

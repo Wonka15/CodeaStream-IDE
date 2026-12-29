@@ -1,0 +1,80 @@
+{
+ "pack": 1,
+ "id": "c-first-steps",
+ "language": "c",
+ "name": "C: first steps",
+ "about": "printf, int, loops, arrays and pointers",
+ "lessons": [
+  {
+   "title": "The places in printf",
+   "words": "%d is for whole numbers, %.2f for numbers with two digits after the point, %s for texts.",
+   "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"%d %.2f %s\\n\", 5, 2.5, \"hi\");\n    return 0;\n}\n"
+  },
+  {
+   "title": "Whole numbers cut off",
+   "words": "7 / 2 is 3 in C. With a point in one of them you get 3.5.",
+   "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"%d\\n\", 7 / 2);\n    printf(\"%.1f\\n\", 7 / 2.0);\n    return 0;\n}\n"
+  },
+  {
+   "title": "An array and its size",
+   "words": "The last item is number size - 1. C does not warn you, but this editor does.",
+   "code": "#include <stdio.h>\n\nint main(void) {\n    int points[4] = {5, 8, 2, 9};\n    for (int i = 0; i < 4; i++) {\n        printf(\"%d\\n\", points[i]);\n    }\n    return 0;\n}\n"
+  }
+ ],
+ "tasks": [
+  {
+   "title": "Say it",
+   "words": "Show the text: Hello, C!",
+   "start": "#include <stdio.h>\n\nint main(void) {\n    \n    return 0;\n}\n",
+   "hint": "printf needs double quotes and a ; at the end.",
+   "solution": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello, C!\\n\");\n    return 0;\n}\n",
+   "expect": "Hello, C!"
+  },
+  {
+   "title": "Repair it",
+   "words": "This program has two mistakes. Repair it, so it shows 42.",
+   "start": "#include <stdio.h>\n\nint main(void) {\n    int answer = 42\n    printf(\"%s\\n\", answer);\n    return 0;\n}\n",
+   "hint": "One line has no ; at the end. And %s is for texts.",
+   "solution": "#include <stdio.h>\n\nint main(void) {\n    int answer = 42;\n    printf(\"%d\\n\", answer);\n    return 0;\n}\n",
+   "expect": "42",
+   "needs": [
+    "%d"
+   ]
+  },
+  {
+   "title": "Add them up",
+   "words": "Add up all numbers of the array with a loop, and show the result.",
+   "start": "#include <stdio.h>\n\nint main(void) {\n    int numbers[5] = {3, 9, 4, 1, 8};\n    int sum = 0;\n    return 0;\n}\n",
+   "hint": "Go through i = 0 to 4, and add numbers[i] each time.",
+   "solution": "#include <stdio.h>\n\nint main(void) {\n    int numbers[5] = {3, 9, 4, 1, 8};\n    int sum = 0;\n    for (int i = 0; i < 5; i++) {\n        sum += numbers[i];\n    }\n    printf(\"%d\\n\", sum);\n    return 0;\n}\n",
+   "expect": "25",
+   "needs": [
+    "for",
+    "numbers["
+   ]
+  },
+  {
+   "title": "Your own function",
+   "words": "Write the function square. It gives back a number times itself.",
+   "start": "#include <stdio.h>\n\n\nint main(void) {\n    printf(\"%d\\n\", square(9));\n    return 0;\n}\n",
+   "hint": "It must stand above main: int square(int n) { ... }",
+   "solution": "#include <stdio.h>\n\nint square(int n) {\n    return n * n;\n}\n\nint main(void) {\n    printf(\"%d\\n\", square(9));\n    return 0;\n}\n",
+   "expect": "81",
+   "needs": [
+    "intsquare(",
+    "return"
+   ]
+  },
+  {
+   "title": "Change it from far away",
+   "words": "Write the function heal. It adds 20 to the health it gets a pointer to.",
+   "start": "#include <stdio.h>\n\nvoid heal(int *health) {\n    \n}\n\nint main(void) {\n    int health = 50;\n    heal(&health);\n    printf(\"%d\\n\", health);\n    return 0;\n}\n",
+   "hint": "*health is the number itself. Without the star it is only the address.",
+   "solution": "#include <stdio.h>\n\nvoid heal(int *health) {\n    *health += 20;\n}\n\nint main(void) {\n    int health = 50;\n    heal(&health);\n    printf(\"%d\\n\", health);\n    return 0;\n}\n",
+   "expect": "70",
+   "needs": [
+    "*health"
+   ]
+  }
+ ]
+}

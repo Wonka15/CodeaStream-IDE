@@ -7,6 +7,10 @@
 <meta name="description" content="A personal code editor for learning: Python, JavaScript, HTML, CSS, C, Processing, Swift, GDScript and Rust. It checks while you type and explains mistakes in plain words.">
 <meta name="theme-color" content="#15302b">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<!-- 🟢 These make it an app that you can put on your home screen. -->
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="images/icon-180.png">
+<meta name="apple-mobile-web-app-title" content="CodeStream">
 <link rel="stylesheet" href="style.css">
 </head>
 
@@ -27,8 +31,10 @@
         #AWAY            for languages that run on another website
         #BUDDY           the snake and what it says
         #PROJECT-LIST    the window with your projects
-        #LEARN           lessons and examples
-        #ASK-AI          questions for Claude, ChatGPT, Qwen, or your own model
+        #TASK            the task from a learning pack
+        #LEARN           lessons, practice, videos and books, examples
+        #ASK-AI          questions for Claude, ChatGPT, Qwen, or your own model. Also: new packs, and changing this editor
+        #OFFLINE         taking it offline
         #MENU            open, download, share, tidy, colors, text size
 
      🎨 THE COLORS IN THESE NOTES
@@ -67,6 +73,9 @@
 
     <div class="file-row"><span id="file">main.py</span>
       <label id="live-choice" title="Runs by itself while you type"><input type="checkbox" id="live"> Live</label></div>
+
+    <!-- #TASK   🟢 showTask() in scripts/learn.js fills it, when the project belongs to a learning pack. -->
+    <div id="task" hidden></div>
 
     <!-- #EDITOR   🟢 Two layers: #code is where you type, #colors under it shows the same text in color. See scripts/editor.js. -->
     <div id="editor">
@@ -133,14 +142,17 @@
   <form method="dialog"><button type="button" id="new" class="main">New project</button> <button>Close</button></form>
 </dialog>
 
-<!-- #LEARN   🟣 BEGINNER TIP: the lessons are at the end of each file in "languages". The examples are in scripts/examples.js. -->
+<!-- #LEARN   🟢 scripts/learn.js fills it. 🟣 BEGINNER TIP: lessons and links are in the files in "languages", packs are in "packs". -->
 <dialog id="learn" aria-labelledby="learn-title">
   <h2 id="learn-title">Learn</h2>
   <p id="learn-about"></p>
-  <div id="lesson-list"></div>
-  <h3>Examples</h3>
-  <p>Each one opens as a new project. Your own code stays safe.</p>
-  <ul id="example-list"></ul>
+  <div class="parts" role="group" aria-label="What to show">
+    <button type="button" data-part="lessons">Lessons</button>
+    <button type="button" data-part="practice">Practice</button>
+    <button type="button" data-part="links">Videos &amp; books</button>
+    <button type="button" data-part="examples">Examples</button>
+  </div>
+  <div id="learn-place"></div>
   <form method="dialog"><button>Close</button></form>
 </dialog>
 
@@ -152,12 +164,15 @@
     <label><input type="radio" name="wish" value="explain"> Explain this code</label>
     <label><input type="radio" name="wish" value="review"> How can it be better?</label>
     <label><input type="radio" name="wish" value="task"> Give me an exercise</label>
+    <label><input type="radio" name="wish" value="pack"> Make a learning pack for me</label>
+    <label><input type="radio" name="wish" value="editor"> Change this editor</label>
+    <div id="part-choice" hidden><select id="part" aria-label="Which part of the editor"></select></div>
     <input id="own-question" placeholder="Or ask your own question" aria-label="Your own question">
-    <label><input type="checkbox" id="hint" checked> Only a hint first, so I learn it</label>
+    <label id="hint-choice"><input type="checkbox" id="hint" checked> Only a hint first, so I learn it</label>
   </div>
 
   <h3>1. Ask</h3>
-  <p>This copies your question and your code, and opens the chat. Paste it there.</p>
+  <p>This copies the question with everything the AI needs, and opens the chat. Paste it there.</p>
   <div class="chats">
     <a class="main" data-chat href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>
     <a class="main" data-chat href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>
@@ -177,7 +192,7 @@
   <p id="ai-words" role="status"></p>
 
   <h3>2. Bring the answer back</h3>
-  <textarea id="answer" rows="3" placeholder="Paste the answer here" aria-label="Paste the answer here"></textarea>
+  <textarea id="answer" rows="3" placeholder="Paste the whole answer here" aria-label="Paste the answer here"></textarea>
   <div id="answer-place"></div>
   <form method="dialog"><button>Close</button></form>
 </dialog>
@@ -185,18 +200,39 @@
 <!-- #MENU -->
 <dialog id="menu" aria-labelledby="menu-title">
   <h2 id="menu-title">Menu</h2>
-  <label class="row file"><strong>Open a file</strong><span>From your device, as a new project</span><input type="file" id="open-file" accept=".html,.htm,.css,.js,.py,.txt,.c,.h,.pde,.java,.swift,.gd,.rs"></label>
+  <label class="row file"><strong>Open a file</strong><span>Code, a pack or a backup from your device</span><input type="file" id="open-file" accept=".html,.htm,.css,.js,.py,.txt,.c,.h,.pde,.java,.swift,.gd,.rs,.json"></label>
   <button type="button" class="row" id="download"><strong>Download</strong><span>Save this project as a file</span></button>
   <button type="button" class="row" id="share"><strong>Share</strong><span>Make a link with your code in it</span></button>
   <div id="share-place" hidden><p id="share-words" role="status"></p><input id="share-link" readonly aria-label="Link"></div>
+  <button type="button" class="row" data-open="offline"><strong>Take it offline</strong><span>Learn without internet, and put it on your home screen</span></button>
+  <button type="button" class="row" id="backup"><strong>Back up everything</strong><span>All projects and packs in one file</span></button>
   <button type="button" class="row" id="tidy"><strong>Tidy</strong><span>Clean up spaces, tabs and empty lines</span></button>
   <button type="button" class="row" id="theme"></button>
   <div class="sizes">Text size <button type="button" id="smaller" aria-label="Smaller">A&minus;</button> <button type="button" id="bigger" aria-label="Bigger">A+</button></div>
   <form method="dialog"><button>Close</button></form>
 </dialog>
 
+<!-- #OFFLINE   🟢 scripts/offline.js fills it. The copy itself is kept by sw.js. -->
+<dialog id="offline" aria-labelledby="offline-title">
+  <h2 id="offline-title">Take it offline</h2>
+  <p id="offline-state" role="status"></p>
+  <button type="button" id="offline-packs" class="main">Get all packs</button>
+  <div id="offline-app">
+    <h3>Put it on your home screen</h3>
+    <button type="button" id="install" class="main" hidden>Install</button>
+    <ul class="steps">
+      <li><strong>iPhone or iPad:</strong> open this page in Safari, press Share, then Add to Home Screen.</li>
+      <li><strong>Android:</strong> open the menu of Chrome, then Add to Home screen or Install.</li>
+      <li><strong>Computer:</strong> in Chrome or Edge, press the install sign in the address bar.</li>
+    </ul>
+    <p>On an iPhone or iPad, the app keeps its own projects. Safari may also delete saved things after some weeks without a visit, and the app does not. So install it first, and bring your projects along with Menu, Back up everything.</p>
+  </div>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+
 <!-- 🟢 The order matters: first the tools, then the languages, then everything that uses them. main.js comes last.
      🟣 BEGINNER TIP: the order of the languages here is the order of the buttons. -->
+<script src="scripts/tools.js"></script>
 <script src="scripts/colors.js"></script>
 <script src="scripts/check.js"></script>
 <script src="scripts/buddy.js"></script>
@@ -215,7 +251,12 @@
 <script src="scripts/projects.js"></script>
 <script src="scripts/run.js"></script>
 <script src="scripts/examples.js"></script>
+<script src="scripts/packs.js"></script>
+<script src="scripts/learn.js"></script>
 <script src="scripts/ai.js"></script>
+<script src="scripts/change.js"></script>
+<script src="scripts/ask.js"></script>
+<script src="scripts/offline.js"></script>
 <script src="scripts/main.js"></script>
 </body>
 </html>

@@ -1,0 +1,75 @@
+{
+ "pack": 1,
+ "id": "python-first-steps",
+ "language": "py",
+ "name": "Python: first steps",
+ "about": "print, names, if and loops",
+ "lessons": [
+  {
+   "title": "Numbers and text are different",
+   "words": "\"5\" is text and 5 is a number. Python can only calculate with numbers.",
+   "code": "print(5 + 5)\nprint(\"5\" + \"5\")\nprint(int(\"5\") + 5)"
+  },
+  {
+   "title": "Put values into a text",
+   "words": "An f in front of the quotes lets you write names between { }.",
+   "code": "name = \"Noah\"\nage = 7\nprint(f\"{name} is {age} years old\")"
+  },
+  {
+   "title": "Count with range",
+   "words": "range(2, 6) starts at 2 and stops before 6.",
+   "code": "for n in range(2, 6):\n    print(n)"
+  }
+ ],
+ "tasks": [
+  {
+   "title": "Say it",
+   "words": "Show the text: Hello, world!",
+   "start": "",
+   "hint": "Use print, and put the text in quotes.",
+   "solution": "print(\"Hello, world!\")",
+   "expect": "Hello, world!"
+  },
+  {
+   "title": "Seven days",
+   "words": "Calculate how many hours a week has. Let Python do the math, and show only the number.",
+   "start": "days = 7\nhours = 24\n",
+   "hint": "The sign for times is *",
+   "solution": "days = 7\nhours = 24\nprint(days * hours)",
+   "expect": "168",
+   "needs": [
+    "*"
+   ]
+  },
+  {
+   "title": "Repair it",
+   "words": "This program has two mistakes. Repair it, so it shows: big",
+   "start": "number = 50\nif number > 10\nprint(\"big\")\n",
+   "hint": "One sign is missing at the end of line 2. And line 3 should start a little further to the right.",
+   "solution": "number = 50\nif number > 10:\n    print(\"big\")",
+   "expect": "big",
+   "needs": [
+    "if"
+   ]
+  },
+  {
+   "title": "Count down",
+   "words": "Use a loop to show 3, 2, 1 and then Go! Each one on its own line.",
+   "start": "",
+   "hint": "range(3, 0, -1) counts backwards. A while loop works too.",
+   "solution": "for n in range(3, 0, -1):\n    print(n)\nprint(\"Go!\")",
+   "expect": "3\n2\n1\nGo!"
+  },
+  {
+   "title": "Even or odd",
+   "words": "Show each number from 1 to 5 with the word even or odd, like: 1 odd",
+   "start": "for n in range(1, 6):\n    print(n)\n",
+   "hint": "n % 2 is what is left when you divide by 2. For even numbers that is 0.",
+   "solution": "for n in range(1, 6):\n    if n % 2 == 0:\n        print(n, \"even\")\n    else:\n        print(n, \"odd\")",
+   "expect": "1 odd\n2 even\n3 odd\n4 even\n5 odd",
+   "needs": [
+    "%"
+   ]
+  }
+ ]
+}

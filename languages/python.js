@@ -115,6 +115,13 @@ print("Hello from Python!")
 for number in range(1, 6):
     print(number, "times 7 is", number * 7)
 `,
+  // 🟣 BEGINNER TIP: a new video, book or website? Copy one line: what it is, its name, a few words, and the address.
+  links: [
+    ['video', 'Harvard CS50P', 'A whole university course, 16 hours. Clear, and with real exercises.', 'https://www.youtube.com/watch?v=nLRL_NcnK-4'],
+    ['video', 'Python for beginners, freeCodeCamp', 'One long video from zero, with small projects.', 'https://www.freecodecamp.org/news/python-programming-course/'],
+    ['book', 'Automate the Boring Stuff', 'The most loved book for beginners. Free to read online.', 'https://automatetheboringstuff.com/'],
+    ['site', 'CS50P exercises and notes', 'Belongs to the Harvard videos.', 'https://cs50.harvard.edu/python/'],
+  ],
   learn: [
     ['show', 'Show something', 'print writes on the screen. With commas you can show several things.', 'print("Hello!")\nprint("2 + 3 is", 2 + 3)'],
     ['name', 'Remember something', 'A variable is a name for a value. You can change it later.', 'name = "Noah"\nage = 7\nage = age + 1\nprint(name, age)'],

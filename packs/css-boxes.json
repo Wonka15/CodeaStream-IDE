@@ -1,0 +1,67 @@
+{
+ "pack": 1,
+ "id": "css-boxes",
+ "language": "css",
+ "name": "CSS: boxes and rows",
+ "about": "Colors, room, and things next to each other",
+ "lessons": [
+  {
+   "title": "Round corners and shadow",
+   "words": "Small things that make a box look friendly.",
+   "code": "h1 {\n  padding: 20px;\n  background: gold;\n  border-radius: 16px;\n  box-shadow: 0 4px 12px gray;\n}"
+  },
+  {
+   "title": "Everything in the middle",
+   "words": "grid with place-content puts all of it in the middle.",
+   "code": "body {\n  display: grid;\n  place-content: center;\n  min-height: 100vh;\n}"
+  }
+ ],
+ "tasks": [
+  {
+   "title": "Color the page",
+   "words": "Give the body the background color skyblue.",
+   "start": "body {\n\n}\n",
+   "hint": "background: and then the color.",
+   "solution": "body {\n  background: skyblue;\n}",
+   "needs": [
+    "body{",
+    "background",
+    "skyblue"
+   ]
+  },
+  {
+   "title": "Repair it",
+   "words": "One sign is missing. Repair it.",
+   "start": "h1 {\n  color: tomato\n  font-size: 50px;\n}\n",
+   "hint": "Every line inside the { } ends the same way.",
+   "solution": "h1 {\n  color: tomato;\n  font-size: 50px;\n}",
+   "needs": [
+    "tomato;",
+    "font-size:50px"
+   ]
+  },
+  {
+   "title": "More room",
+   "words": "Give every button 20px room inside and round corners.",
+   "start": "",
+   "hint": "Room inside is called padding. Round corners are border-radius.",
+   "solution": "button {\n  padding: 20px;\n  border-radius: 10px;\n}",
+   "needs": [
+    "button{",
+    "padding:20px",
+    "border-radius"
+   ]
+  },
+  {
+   "title": "When the mouse is there",
+   "words": "Make buttons gold while the mouse is over them.",
+   "start": "",
+   "hint": "Write :hover right behind button.",
+   "solution": "button:hover {\n  background: gold;\n}",
+   "needs": [
+    "button:hover",
+    "gold"
+   ]
+  }
+ ]
+}

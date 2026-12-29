@@ -1,0 +1,70 @@
+{
+ "pack": 1,
+ "id": "processing-first-steps",
+ "language": "pde",
+ "name": "Processing: first steps",
+ "about": "Shapes, color and movement",
+ "lessons": [
+  {
+   "title": "Color",
+   "words": "One number is gray: 0 is black, 255 is white. Three numbers are red, green and blue.",
+   "code": "void setup() {\n  size(300, 200);\n  background(255);\n  fill(255, 0, 0);\n  rect(20, 20, 80, 80);\n  fill(0, 0, 255);\n  rect(120, 20, 80, 80);\n}"
+  },
+  {
+   "title": "What is drawn last is on top",
+   "words": "Processing paints like on paper.",
+   "code": "void setup() {\n  size(300, 200);\n  fill(255, 200, 0);\n  ellipse(120, 100, 120, 120);\n  fill(0);\n  ellipse(100, 85, 15, 15);\n  ellipse(140, 85, 15, 15);\n}"
+  }
+ ],
+ "tasks": [
+  {
+   "title": "A sun",
+   "words": "Draw a yellow circle on a picture of 300 times 300.",
+   "start": "void setup() {\n  size(300, 300);\n\n}\n",
+   "hint": "First fill with a color, then ellipse.",
+   "solution": "void setup() {\n  size(300, 300);\n  fill(255, 220, 0);\n  ellipse(150, 150, 100, 100);\n}",
+   "needs": [
+    "fill(",
+    "ellipse("
+   ]
+  },
+  {
+   "title": "Repair it",
+   "words": "One function has a typing mistake, and one sign is missing. Repair both.",
+   "start": "void setup() {\n  size(300, 300);\n  backgruond(0)\n  ellipse(150, 150, 50, 50);\n}\n",
+   "hint": "Look at line 3, letter by letter.",
+   "solution": "void setup() {\n  size(300, 300);\n  background(0);\n  ellipse(150, 150, 50, 50);\n}",
+   "needs": [
+    "background(0);"
+   ]
+  },
+  {
+   "title": "A row of circles",
+   "words": "Draw many circles with a for loop.",
+   "start": "void setup() {\n  size(400, 100);\n\n}\n",
+   "hint": "Use i to calculate how far from the left each one is.",
+   "solution": "void setup() {\n  size(400, 100);\n  for (int i = 0; i < 10; i++) {\n    ellipse(20 + i * 40, 50, 30, 30);\n  }\n}",
+   "needs": [
+    "for(",
+    "ellipse(",
+    "i*"
+   ]
+  },
+  {
+   "title": "Make it move",
+   "words": "Let a circle move from left to right. draw runs again and again.",
+   "start": "float x = 0;\n\nvoid setup() {\n  size(400, 200);\n}\n\nvoid draw() {\n  background(255);\n  ellipse(x, 100, 40, 40);\n}\n",
+   "hint": "x has to get a little bigger each time.",
+   "solution": "float x = 0;\n\nvoid setup() {\n  size(400, 200);\n}\n\nvoid draw() {\n  background(255);\n  ellipse(x, 100, 40, 40);\n  x = x + 2;\n}\n",
+   "needs": [
+    "voiddraw(",
+    "ellipse(x"
+   ],
+   "anyOf": [
+    "x=x+",
+    "x+=",
+    "x++"
+   ]
+  }
+ ]
+}

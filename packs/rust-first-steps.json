@@ -1,0 +1,66 @@
+{
+ "pack": 1,
+ "id": "rust-first-steps",
+ "language": "rs",
+ "name": "Rust: first steps",
+ "about": "println, mut, loops and functions",
+ "lessons": [
+  {
+   "title": "Rust wants to know",
+   "words": "let never changes. If something should change, say so with mut.",
+   "code": "fn main() {\n    let mut points = 0;\n    points += 10;\n    println!(\"{points}\");\n}"
+  },
+  {
+   "title": "The last line is the answer",
+   "words": "No return and no ; on the last line of a function: that is what it gives back.",
+   "code": "fn add(a: i32, b: i32) -> i32 {\n    a + b\n}\n\nfn main() {\n    println!(\"{}\", add(2, 3));\n}"
+  }
+ ],
+ "tasks": [
+  {
+   "title": "Say it",
+   "words": "Show the text: Hello, Rust!",
+   "start": "fn main() {\n\n}\n",
+   "hint": "Don’t forget the ! after println.",
+   "solution": "fn main() {\n    println!(\"Hello, Rust!\");\n}",
+   "needs": [
+    "println!(\"Hello,Rust!\")"
+   ]
+  },
+  {
+   "title": "Repair it",
+   "words": "The compiler would say no to this. Repair it.",
+   "start": "fn main() {\n    let lives = 3;\n    lives -= 1;\n    println!(\"{lives}\");\n}\n",
+   "hint": "lives changes, so Rust wants one more word after let.",
+   "solution": "fn main() {\n    let mut lives = 3;\n    lives -= 1;\n    println!(\"{lives}\");\n}",
+   "needs": [
+    "letmutlives",
+    "lives-=1"
+   ]
+  },
+  {
+   "title": "Count to ten",
+   "words": "Show the numbers from 1 to 10 with a for loop.",
+   "start": "fn main() {\n\n}\n",
+   "hint": "1..=10 includes the 10.",
+   "solution": "fn main() {\n    for n in 1..=10 {\n        println!(\"{n}\");\n    }\n}",
+   "needs": [
+    "for",
+    "in1..=10",
+    "println!("
+   ]
+  },
+  {
+   "title": "A function",
+   "words": "Write the function square. It gives back a number times itself.",
+   "start": "fn main() {\n    println!(\"{}\", square(5));\n}\n",
+   "hint": "fn square(n: i32) -> i32 { ... }",
+   "solution": "fn square(n: i32) -> i32 {\n    n * n\n}\n\nfn main() {\n    println!(\"{}\", square(5));\n}",
+   "needs": [
+    "fnsquare(",
+    "->i32",
+    "*"
+   ]
+  }
+ ]
+}

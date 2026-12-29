@@ -6,7 +6,7 @@
    🟣 BEGINNER TIP: change a color in one of the two lists below, and it changes everywhere.
    🟣 FIND A PART FAST: press Ctrl+F (Cmd+F on a Mac) and search for a hashtag:
       #COLORS  #DARK  #BASICS  #TOP-BAR  #STREAM  #LANGUAGES  #EDITOR  #CODE-COLORS  #CHECK-BAR
-      #SIGNS  #RESULT  #BUDDY  #WINDOWS  #LEARN  #ASK-AI  #PHONE  #CALM
+      #SIGNS  #RESULT  #BUDDY  #WINDOWS  #LEARN  #TASK  #ASK-AI  #PHONE  #CALM
    🔴 DEBUG: a change does nothing? Check the line before it for a missing ; or }  */
 
 :root {
@@ -265,6 +265,27 @@ dialog pre { margin: 0 0 10px; padding: 12px; overflow: auto; border: 1px solid 
 a.main { display: inline-block; padding: 9px 16px; border-radius: 8px; text-decoration: none; }
 
 /* ------------------------------------------------------------
+   #TASK   The task above the code, and the parts of the Learn window
+   ------------------------------------------------------------ */
+#task { flex: none; max-height: 45%; overflow: auto; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--hint); }
+#task[data-solved="true"] { background: color-mix(in srgb, var(--snake) 35%, var(--panel)); }
+#task p { margin: 2px 0 8px; }
+#task pre { margin: 10px 0 0; padding: 10px; overflow: auto; border-radius: 6px; background: var(--panel); font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace; tab-size: 4; }
+.task-buttons { display: flex; gap: 8px; }
+#task button { border-color: var(--soft); }
+#task button.main { border-color: var(--run); }
+.parts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.parts button { padding: 6px 12px; border-radius: 20px; }
+.parts [aria-pressed="true"] { background: var(--ink); color: var(--panel); font-weight: 700; }
+.pack-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.pack-head span { flex: 1; color: var(--soft); }
+a.row { color: inherit; text-decoration: none; }
+div.row { cursor: default; }
+div.row:hover { background: transparent; }
+.steps { display: grid; gap: 8px; }
+.steps li { display: block; padding-top: 8px; }
+
+/* ------------------------------------------------------------
    #ASK-AI   Questions and answers
    ------------------------------------------------------------ */
 #ai-wishes label { display: block; padding: 6px 0; cursor: pointer; }
@@ -275,6 +296,11 @@ a.main { display: inline-block; padding: 9px 16px; border-radius: 8px; text-deco
 .chats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 #connect { flex-direction: column; }
 #connect button { align-self: start; }
+#part { width: 100%; margin: 6px 0; padding: 9px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: inherit; font: inherit; }
+#answer-place .good { color: var(--text); font-weight: 700; }
+#answer-place .wrong { color: var(--bad); }
+#answer-place ol { padding-left: 22px; }
+#answer-place button, #answer-place a.main { margin: 0 8px 8px 0; }
 #ai-words { margin: 12px 0 0; color: var(--ink); font-weight: 600; }
 #answer-place p { margin: 12px 0; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
 

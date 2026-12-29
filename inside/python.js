@@ -28,7 +28,7 @@ async function runPython(code) {
   try {
     await Sk.misceval.asyncToPromise(() => Sk.importMainWithBody('main', false, code, true));
     showWaiting();
-    send('done', screenPlace.textContent.trim() || document.querySelector('#turtle canvas') ? '' : 'silent');
+    send('done', screenPlace.textContent.trim() || document.querySelector('#turtle canvas') ? '' : 'silent', { output: screenPlace.textContent });
   } catch (problem) {
     showWaiting();
     if (problem.tp$name === 'SystemExit') return send('done');

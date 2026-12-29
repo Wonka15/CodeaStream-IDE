@@ -11,7 +11,7 @@ async function runC(code) {
     });
     showWaiting();
     if (result) send('log', `The program ended with the number ${result}.`);
-    send('done', screenPlace.textContent.trim() ? '' : 'silent');
+    send('done', screenPlace.textContent.trim() ? '' : 'silent', { output: screenPlace.textContent });
   } catch (problem) {
     showWaiting();
     send('crash', problem.message, { line: problem.line || 0, file: 'c', plain: problem instanceof CEngine.CError });

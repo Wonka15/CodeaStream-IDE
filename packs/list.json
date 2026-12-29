@@ -1,0 +1,12 @@
+[
+ {"id": "python-first-steps", "language": "py", "name": "Python: first steps", "about": "print, names, if and loops", "lessons": 3, "tasks": 5, "kb": 2},
+ {"id": "python-lists", "language": "py", "name": "Python: lists and dictionaries", "about": "Keep many things together", "lessons": 3, "tasks": 5, "kb": 3},
+ {"id": "javascript-first-steps", "language": "js", "name": "JavaScript: first steps", "about": "Names, texts, arrays and functions", "lessons": 3, "tasks": 5, "kb": 3},
+ {"id": "html-first-page", "language": "html", "name": "HTML: your first page", "about": "Titles, lists, links and pictures", "lessons": 2, "tasks": 4, "kb": 2},
+ {"id": "css-boxes", "language": "css", "name": "CSS: boxes and rows", "about": "Colors, room, and things next to each other", "lessons": 2, "tasks": 4, "kb": 2},
+ {"id": "c-first-steps", "language": "c", "name": "C: first steps", "about": "printf, int, loops, arrays and pointers", "lessons": 3, "tasks": 5, "kb": 4},
+ {"id": "processing-first-steps", "language": "pde", "name": "Processing: first steps", "about": "Shapes, color and movement", "lessons": 2, "tasks": 4, "kb": 2},
+ {"id": "swift-first-steps", "language": "swift", "name": "Swift: first steps", "about": "let and var, texts, loops and functions", "lessons": 2, "tasks": 4, "kb": 2},
+ {"id": "gdscript-first-steps", "language": "gd", "name": "GDScript: first steps", "about": "For your first Godot script", "lessons": 2, "tasks": 4, "kb": 2},
+ {"id": "rust-first-steps", "language": "rs", "name": "Rust: first steps", "about": "println, mut, loops and functions", "lessons": 2, "tasks": 4, "kb": 2}
+]

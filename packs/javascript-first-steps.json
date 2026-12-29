@@ -1,0 +1,76 @@
+{
+ "pack": 1,
+ "id": "javascript-first-steps",
+ "language": "js",
+ "name": "JavaScript: first steps",
+ "about": "Names, texts, arrays and functions",
+ "lessons": [
+  {
+   "title": "Values inside a text",
+   "words": "Between two backticks, ${ } puts a value into the text.",
+   "code": "const name = \"Noah\";\nconst points = 12;\nconsole.log(`${name} has ${points} points`);"
+  },
+  {
+   "title": "Change every item",
+   "words": "map makes a new list, with each item changed.",
+   "code": "const numbers = [1, 2, 3];\nconst doubled = numbers.map((n) => n * 2);\nconsole.log(doubled.join(\" \"));"
+  },
+  {
+   "title": "Keep some items",
+   "words": "filter keeps the items where the answer is yes.",
+   "code": "const ages = [4, 18, 30, 9];\nconst grown = ages.filter((age) => age >= 18);\nconsole.log(grown.length);"
+  }
+ ],
+ "tasks": [
+  {
+   "title": "Say it",
+   "words": "Show the text: Hello, web!",
+   "start": "",
+   "hint": "console.log writes under “Messages”.",
+   "solution": "console.log(\"Hello, web!\");",
+   "expect": "Hello, web!"
+  },
+  {
+   "title": "Repair it",
+   "words": "This program has a mistake. Repair it, so it shows 15.",
+   "start": "const points = 10;\npoints = points + 5;\nconsole.log(points);\n",
+   "hint": "const never changes. Which word makes a name that can change?",
+   "solution": "let points = 10;\npoints = points + 5;\nconsole.log(points);",
+   "expect": "15",
+   "needs": [
+    "let"
+   ]
+  },
+  {
+   "title": "Count to five",
+   "words": "Show the numbers 1 to 5, each on its own line, with a loop.",
+   "start": "",
+   "hint": "for (let i = 1; ...; i++)",
+   "solution": "for (let i = 1; i <= 5; i++) {\n  console.log(i);\n}",
+   "expect": "1\n2\n3\n4\n5"
+  },
+  {
+   "title": "Make a function",
+   "words": "Write a function called area that gives back width times height. The last line is already there.",
+   "start": "\nconsole.log(area(6, 7));\n",
+   "hint": "function area(width, height) { ... } and inside it, return.",
+   "solution": "function area(width, height) {\n  return width * height;\n}\nconsole.log(area(6, 7));",
+   "expect": "42",
+   "needs": [
+    "area(",
+    "return"
+   ]
+  },
+  {
+   "title": "Long names",
+   "words": "Show only the names with more than 3 letters, each on its own line.",
+   "start": "const names = [\"Mia\", \"Noah\", \"Leo\", \"Clara\"];\n",
+   "hint": "name.length is the number of letters.",
+   "solution": "const names = [\"Mia\", \"Noah\", \"Leo\", \"Clara\"];\nfor (const name of names) {\n  if (name.length > 3) {\n    console.log(name);\n  }\n}",
+   "expect": "Noah\nClara",
+   "needs": [
+    "length"
+   ]
+  }
+ ]
+}

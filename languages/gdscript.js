@@ -65,6 +65,13 @@ func _ready():
 	for number in range(1, 6):
 		print(number, " times 7 is ", number * 7)
 `,
+  // 🟣 BEGINNER TIP: a new video, book or website? Copy one line: what it is, its name, a few words, and the address.
+  links: [
+    ['video', 'GDScript in one hour, Brackeys', 'Everything about the language, very well explained.', 'https://www.youtube.com/watch?v=e1zJS31tr88'],
+    ['video', 'Your first game in Godot, Brackeys', 'A small platform game from beginning to end.', 'https://www.youtube.com/watch?v=LOhfqjmasi0'],
+    ['site', 'Learn GDScript From Zero', 'A free course by GDQuest. You write code right in the page.', 'https://gdquest.github.io/learn-gdscript/'],
+    ['book', 'The Godot handbook', 'The official one. Start with “Step by step”.', 'https://docs.godotengine.org/en/stable/'],
+  ],
   learn: [
     ['show', 'Show something', '_ready runs once, when the game starts. print writes into the Output of Godot.', 'extends Node\n\nfunc _ready():\n\tprint("Hello!")\n\tprint("2 + 3 is ", 2 + 3)'],
     ['name', 'Remember something', '@export shows the value in Godot’s Inspector, so you can change it there.', 'var health = 100\nconst SPEED = 300.0\n@export var player_name = "Red"'],

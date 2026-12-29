@@ -85,6 +85,13 @@ addLanguage({
 </body>
 </html>
 `,
+  // 🟣 BEGINNER TIP: a new video, book or website? Copy one line: what it is, its name, a few words, and the address.
+  links: [
+    ['video', 'HTML & CSS, Beginner to Pro', 'SuperSimpleDev, 6.5 hours. At the end you have built a big page.', 'https://www.youtube.com/watch?v=G3e-cpL7ofc'],
+    ['book', 'Short reference (PDF)', 'All important tags on a few pages. Save it to read without internet.', 'https://supersimpledev.github.io/references/html-css-reference.pdf'],
+    ['site', 'Learn HTML, web.dev', 'A course by Google, with small tests.', 'https://web.dev/learn/html'],
+    ['site', 'Learn web development, MDN', 'From your first page to the hard things.', 'https://developer.mozilla.org/en-US/docs/Learn_web_development'],
+  ],
   learn: [
     ['show', 'Words on a page', 'h1 is the biggest title. p is a piece of text.', '<h1>My robot page</h1>\n<h2>How it started</h2>\n<p>One day I found an <strong>old</strong> radio.</p>'],
     ['link', 'A link', 'href says where it goes. The words between the tags are what you click.', '<a href="https://github.com">Go to GitHub</a>'],

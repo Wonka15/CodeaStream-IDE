@@ -1,0 +1,66 @@
+{
+ "pack": 1,
+ "id": "swift-first-steps",
+ "language": "swift",
+ "name": "Swift: first steps",
+ "about": "let and var, texts, loops and functions",
+ "lessons": [
+  {
+   "title": "let or var?",
+   "words": "Start with let. Change it to var when the value really has to change.",
+   "code": "let name = \"Noah\"\nvar points = 0\npoints += 10\nprint(\"\\(name): \\(points)\")"
+  },
+  {
+   "title": "Names of inputs",
+   "words": "When you use a Swift function, you say what each value is for.",
+   "code": "func greet(name: String, times: Int) {\n    for _ in 1...times {\n        print(\"Hi \\(name)\")\n    }\n}\n\ngreet(name: \"Noah\", times: 2)"
+  }
+ ],
+ "tasks": [
+  {
+   "title": "Say it",
+   "words": "Show the text: Hello, Swift!",
+   "start": "",
+   "hint": "print, and the text in double quotes.",
+   "solution": "print(\"Hello, Swift!\")",
+   "needs": [
+    "print(\"Hello,Swift!\")"
+   ]
+  },
+  {
+   "title": "Repair it",
+   "words": "This program tries to change something that never changes. Repair it.",
+   "start": "let points = 10\npoints += 5\nprint(points)\n",
+   "hint": "let never changes. Which word can?",
+   "solution": "var points = 10\npoints += 5\nprint(points)",
+   "needs": [
+    "varpoints",
+    "points+=5"
+   ]
+  },
+  {
+   "title": "Count to ten",
+   "words": "Show the numbers from 1 to 10 with a loop.",
+   "start": "",
+   "hint": "1...10 are the numbers from 1 to 10.",
+   "solution": "for number in 1...10 {\n    print(number)\n}",
+   "needs": [
+    "for",
+    "in1...10",
+    "print("
+   ]
+  },
+  {
+   "title": "A function",
+   "words": "Write the function double. It takes a number and gives back twice as much.",
+   "start": "",
+   "hint": "func, then the name, then (number: Int) -> Int",
+   "solution": "func double(number: Int) -> Int {\n    return number * 2\n}\n\nprint(double(number: 4))",
+   "needs": [
+    "funcdouble(",
+    "->Int",
+    "*2"
+   ]
+  }
+ ]
+}

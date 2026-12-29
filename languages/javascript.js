@@ -126,6 +126,13 @@ addLanguage({
   starter: `// Words from here show up under "Messages".
 console.log("Hello from JavaScript!");
 `,
+  // 🟣 BEGINNER TIP: a new video, book or website? Copy one line: what it is, its name, a few words, and the address.
+  links: [
+    ['video', 'JavaScript, Beginner to Pro', 'SuperSimpleDev builds real websites with you, step by step.', 'https://www.youtube.com/watch?v=EerdGm-ehJQ'],
+    ['book', 'Eloquent JavaScript', 'A modern classic. Read online, or save the PDF.', 'https://eloquentjavascript.net/'],
+    ['site', 'javascript.info', 'The best thing to look something up. Short pages with exercises.', 'https://javascript.info/'],
+    ['site', 'JavaScript on MDN', 'The official place, written by the people behind Firefox.', 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide'],
+  ],
   learn: [
     ['show', 'Show something', 'console.log writes under “Messages”. Visitors of your page don’t see it.', 'console.log("Hello!");\nconsole.log("2 + 3 is", 2 + 3);'],
     ['name', 'Remember something', 'let can change later, const never changes.', 'const name = "Noah";\nlet age = 7;\nage = age + 1;\nconsole.log(name, age);'],

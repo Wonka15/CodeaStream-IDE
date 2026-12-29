@@ -102,6 +102,13 @@ addLanguage({
   background: #fff3d6;
 }
 `,
+  // 🟣 BEGINNER TIP: a new video, book or website? Copy one line: what it is, its name, a few words, and the address.
+  links: [
+    ['video', 'Kevin Powell', 'The CSS teacher on YouTube. Hundreds of short, friendly videos.', 'https://www.youtube.com/@KevinPowell'],
+    ['video', 'HTML & CSS, Beginner to Pro', 'SuperSimpleDev, 6.5 hours. HTML and CSS together.', 'https://www.youtube.com/watch?v=G3e-cpL7ofc'],
+    ['book', 'Short reference (PDF)', 'HTML and CSS on a few pages. Save it to read without internet.', 'https://supersimpledev.github.io/references/html-css-reference.pdf'],
+    ['site', 'Learn CSS, web.dev', 'A course by Google, with small tests.', 'https://web.dev/learn/css'],
+  ],
   learn: [
     ['show', 'Who, what, how', 'First who it is for, then what changes. Every line ends with ;', 'h1 {\n  color: tomato;\n  font-size: 40px;\n}'],
     ['name', 'One thing or many', '# is for an id, a dot is for a class.', '#hero {\n  background: gold;\n}\n\n.card {\n  background: white;\n}'],

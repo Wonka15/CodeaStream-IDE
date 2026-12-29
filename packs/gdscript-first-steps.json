@@ -1,0 +1,68 @@
+{
+ "pack": 1,
+ "id": "gdscript-first-steps",
+ "language": "gd",
+ "name": "GDScript: first steps",
+ "about": "For your first Godot script",
+ "lessons": [
+  {
+   "title": "When does it run?",
+   "words": "_ready runs once. _process runs for every picture on the screen.",
+   "code": "extends Node\n\nfunc _ready():\n\tprint(\"Only once\")\n\nfunc _process(delta):\n\tpass"
+  },
+  {
+   "title": "Same speed on every computer",
+   "words": "Fast computers draw more pictures. Times delta makes the movement the same everywhere.",
+   "code": "extends Node2D\n\nvar speed = 100.0\n\nfunc _process(delta):\n\tposition.x += speed * delta"
+  }
+ ],
+ "tasks": [
+  {
+   "title": "Say it",
+   "words": "Show the text Hello, Godot! when the game starts.",
+   "start": "extends Node\n\nfunc _ready():\n\tpass\n",
+   "hint": "Put print in the place of pass.",
+   "solution": "extends Node\n\nfunc _ready():\n\tprint(\"Hello, Godot!\")\n",
+   "needs": [
+    "func_ready()",
+    "print(\"Hello,Godot!\")"
+   ]
+  },
+  {
+   "title": "Repair it",
+   "words": "This script is from old Godot 3. Repair it for Godot 4.",
+   "start": "extends Node2D\n\nonready var sprite = $Sprite2D\nexport var speed = 100\n",
+   "hint": "Two words got a small sign in front of them.",
+   "solution": "extends Node2D\n\n@onready var sprite = $Sprite2D\n@export var speed = 100\n",
+   "needs": [
+    "@onreadyvarsprite",
+    "@exportvarspeed"
+   ]
+  },
+  {
+   "title": "Lose health",
+   "words": "Write the function hit. It takes damage and makes health smaller.",
+   "start": "extends Node\n\nvar health = 100\n",
+   "hint": "func hit(damage): and one line with a Tab in front.",
+   "solution": "extends Node\n\nvar health = 100\n\nfunc hit(damage):\n\thealth -= damage\n",
+   "needs": [
+    "funchit(damage"
+   ],
+   "anyOf": [
+    "health-=damage",
+    "health=health-damage"
+   ]
+  },
+  {
+   "title": "Move it",
+   "words": "Move to the right with speed 50, the same on every computer.",
+   "start": "extends Node2D\n\nfunc _process(delta):\n\tpass\n",
+   "hint": "position.x is how far from the left. Don’t forget delta.",
+   "solution": "extends Node2D\n\nfunc _process(delta):\n\tposition.x += 50 * delta\n",
+   "needs": [
+    "position.x+=",
+    "delta"
+   ]
+  }
+ ]
+}

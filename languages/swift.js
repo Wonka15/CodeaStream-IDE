@@ -70,6 +70,13 @@ for number in 1...5 {
     print("\\(number) times 7 is \\(number * 7)")
 }
 `,
+  // 🟣 BEGINNER TIP: a new video, book or website? Copy one line: what it is, its name, a few words, and the address.
+  links: [
+    ['video', '100 Days of SwiftUI', 'One hour a day, from zero to real apps. Videos, texts and tests.', 'https://www.hackingwithswift.com/100/swiftui'],
+    ['video', 'Swift, freeCodeCamp', 'The language in one video, 7 hours.', 'https://www.youtube.com/watch?v=8Xg7E9shq0U'],
+    ['book', 'The Swift Programming Language', 'The official book by Apple. Start with “A Swift Tour”.', 'https://docs.swift.org/swift-book/documentation/the-swift-programming-language/'],
+    ['site', 'Apple’s SwiftUI tutorials', 'Build your first app with Apple.', 'https://developer.apple.com/tutorials/swiftui'],
+  ],
   learn: [
     ['show', 'Show something', '\\( ) puts a value into a text.', 'print("Hello!")\nprint("2 + 3 is \\(2 + 3)")'],
     ['name', 'Remember something', 'let never changes. var can change later.', 'let name = "Noah"\nvar age = 7\nage += 1\nprint(name, age)'],

@@ -83,6 +83,13 @@ void draw() {
   ellipse(mouseX, mouseY, 40, 40);
 }
 `,
+  // 🟣 BEGINNER TIP: a new video, book or website? Copy one line: what it is, its name, a few words, and the address.
+  links: [
+    ['video', 'Creative Coding for Beginners', 'The Coding Train, 5 hours. The happiest teacher there is.', 'https://www.youtube.com/watch?v=4JzDttgdILQ'],
+    ['video', 'Learning Processing', 'The same teacher in many small videos.', 'https://thecodingtrain.com/tracks/learning-processing'],
+    ['book', 'Happy Coding tutorials', 'Short chapters with examples to change.', 'https://happycoding.io/tutorials/processing'],
+    ['site', 'processing.org', 'The official tutorials, and a page for every function.', 'https://processing.org/tutorials'],
+  ],
   learn: [
     ['show', 'Draw something', 'Numbers are pixels: from the left, from the top, how wide, how high.', 'void setup() {\n  size(400, 400);\n  background(255);\n  fill(255, 120, 80);\n  ellipse(200, 200, 150, 150);\n  rect(50, 50, 60, 60);\n}'],
     ['words', 'Write words', 'println writes below the picture, text writes into it.', 'println("Hello!");\ntextSize(32);\nfill(0);\ntext("Hello!", 50, 100);'],

@@ -1,0 +1,67 @@
+{
+ "pack": 1,
+ "id": "html-first-page",
+ "language": "html",
+ "name": "HTML: your first page",
+ "about": "Titles, lists, links and pictures",
+ "lessons": [
+  {
+   "title": "Tags open and close",
+   "words": "<p> starts a piece of text and </p> ends it.",
+   "code": "<h1>My page</h1>\n<p>This is <strong>important</strong>.</p>"
+  },
+  {
+   "title": "Tags inside tags",
+   "words": "The list is around its points. What opens last, closes first.",
+   "code": "<ul>\n  <li>One</li>\n  <li>Two</li>\n</ul>"
+  }
+ ],
+ "tasks": [
+  {
+   "title": "A title",
+   "words": "Make a big title with your name in it.",
+   "start": "",
+   "hint": "The biggest title is h1.",
+   "solution": "<h1>Noah</h1>",
+   "needs": [
+    "<h1>",
+    "</h1>"
+   ]
+  },
+  {
+   "title": "Repair it",
+   "words": "One tag is never closed. Repair it.",
+   "start": "<h1>My animals</h1>\n<ul>\n  <li>Cat</li>\n  <li>Dog</li>\n",
+   "hint": "Look under the editor. The checker knows which one.",
+   "solution": "<h1>My animals</h1>\n<ul>\n  <li>Cat</li>\n  <li>Dog</li>\n</ul>",
+   "needs": [
+    "</ul>"
+   ]
+  },
+  {
+   "title": "A link",
+   "words": "Make a link to https://processing.org with the words: Learn to draw",
+   "start": "",
+   "hint": "The tag is a, and the address goes into href.",
+   "solution": "<a href=\"https://processing.org\">Learn to draw</a>",
+   "needs": [
+    "<a",
+    "href=\"https://processing.org\"",
+    "Learntodraw</a>"
+   ]
+  },
+  {
+   "title": "A question",
+   "words": "Make a text box with a label. The label says: Your name",
+   "start": "",
+   "hint": "label has for=\"name\", and input has id=\"name\".",
+   "solution": "<label for=\"name\">Your name</label>\n<input id=\"name\">",
+   "needs": [
+    "<label",
+    "for=\"",
+    "<input",
+    "id=\""
+   ]
+  }
+ ]
+}

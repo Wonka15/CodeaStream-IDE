@@ -57,7 +57,9 @@ projects.newestFirst = () => Object.entries(projects.all).sort((a, b) => b[1].ch
 function cleanProject(project) {
   const clean = { name: String(project.name || 'My project').slice(0, 60), changed: Number(project.changed) || Date.now(), files: {} };
   for (const file of FILES) clean.files[file] = String(project.files?.[file] ?? '');
-  clean.tab = FILES.includes(project.tab) ? project.tab : 'html';
+  clean.tab = FILES.includes(project.tab) ? project.tab : 'py';
+  // A project can belong to a task from a learning pack.
+  if (typeof project.task?.pack === 'string' && Number.isInteger(project.task.number)) clean.task = { pack: project.task.pack.slice(0, 60), number: project.task.number };
   return clean;
 }
 

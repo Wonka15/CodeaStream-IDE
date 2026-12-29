@@ -1,0 +1,82 @@
+{
+ "pack": 1,
+ "id": "python-lists",
+ "language": "py",
+ "name": "Python: lists and dictionaries",
+ "about": "Keep many things together",
+ "lessons": [
+  {
+   "title": "Pick from a list",
+   "words": "The first item is number 0. With -1 you get the last one.",
+   "code": "games = [\"chess\", \"tag\", \"go\"]\nprint(games[0])\nprint(games[-1])"
+  },
+  {
+   "title": "Go through a list",
+   "words": "for takes one item after the other.",
+   "code": "for game in [\"chess\", \"tag\", \"go\"]:\n    print(game, len(game))"
+  },
+  {
+   "title": "A dictionary",
+   "words": "It is like a real one: look up a word, and get what belongs to it.",
+   "code": "ages = {\"Mia\": 9, \"Leo\": 7}\nprint(ages[\"Leo\"])\nages[\"Ben\"] = 5\nfor name in ages:\n    print(name, ages[name])"
+  }
+ ],
+ "tasks": [
+  {
+   "title": "The last one",
+   "words": "Show the last color of the list. It should still work when the list gets longer.",
+   "start": "colors = [\"red\", \"green\", \"blue\"]\n",
+   "hint": "A list can also count from the end: -1",
+   "solution": "colors = [\"red\", \"green\", \"blue\"]\nprint(colors[-1])",
+   "expect": "blue",
+   "needs": [
+    "colors["
+   ]
+  },
+  {
+   "title": "Add them up",
+   "words": "Add up all prices and show the result.",
+   "start": "prices = [3, 5, 2, 10]\n",
+   "hint": "Start with total = 0 and add each price in a loop. Or look up what sum( ) does.",
+   "solution": "prices = [3, 5, 2, 10]\ntotal = 0\nfor price in prices:\n    total += price\nprint(total)",
+   "expect": "20",
+   "needs": [
+    "prices"
+   ]
+  },
+  {
+   "title": "Only the big ones",
+   "words": "Show only the numbers that are bigger than 10, each on its own line.",
+   "start": "numbers = [4, 25, 8, 13, 99]\n",
+   "hint": "You need a loop, and an if inside it.",
+   "solution": "numbers = [4, 25, 8, 13, 99]\nfor n in numbers:\n    if n > 10:\n        print(n)",
+   "expect": "25\n13\n99",
+   "needs": [
+    "for",
+    "if"
+   ]
+  },
+  {
+   "title": "A small shop",
+   "words": "Show what an apple and a cake cost together.",
+   "start": "prices = {\"apple\": 2, \"cake\": 7, \"juice\": 3}\n",
+   "hint": "prices[\"apple\"] gives you 2.",
+   "solution": "prices = {\"apple\": 2, \"cake\": 7, \"juice\": 3}\nprint(prices[\"apple\"] + prices[\"cake\"])",
+   "expect": "9",
+   "needs": [
+    "prices["
+   ]
+  },
+  {
+   "title": "Count the letters",
+   "words": "How often is each letter in the word? Show it like: a 3",
+   "start": "word = \"banana\"\ncounts = {}\n",
+   "hint": "counts.get(letter, 0) gives the number so far, or 0 if there is none yet.",
+   "solution": "word = \"banana\"\ncounts = {}\nfor letter in word:\n    counts[letter] = counts.get(letter, 0) + 1\nfor letter in counts:\n    print(letter, counts[letter])",
+   "expect": "b 1\na 3\nn 2",
+   "needs": [
+    "for"
+   ]
+  }
+ ]
+}
